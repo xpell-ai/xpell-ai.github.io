@@ -1,4 +1,4 @@
-# Build with Xpell: agent quickstart
+# Quickstart for coding assistants
 
 This guide is for developers and coding assistants such as Codex or ChatGPT. It uses the released Xpell SDK 2.1.0 from the public npm registry, not the historical Codex skill or Visual Xpell preview.
 
@@ -40,11 +40,13 @@ Expected output: `Orders: 2`. This is in-memory runtime state. No AI credentials
 
 ## Give your coding assistant a concrete task
 
-> In a new local Git project, follow the [Xpell agent quickstart](https://xpell.ai/agents/index.md) and build the runnable XData example with `@xpell/core@2.1.0`. Run it and report the observed output and package version. Then explain which Xpell package you would add for my next requirement, using the release notes and versioned API. Do not push or deploy without my approval.
+> In a new local Git project, follow the [Xpell quickstart for coding assistants](https://xpell.ai/agents/index.md) and build the runnable XData example with `@xpell/core@2.1.0`. Run it and report the observed output and package version. Then explain which Xpell package you would add for my next requirement, using the release notes and versioned API. Do not push or deploy without my approval.
 
 For an existing project, have the assistant read that repository's guidance (including `AGENTS.md` if present), inspect its dependencies, and make the smallest change that meets the task.
 
 ## Go further
+
+- [Run your first XAgent](https://xpell.ai/agents/hello-xagent/): Start an XAgent with the released ADK and run one local mock turn. The XData example above does not start an agent.
 
 - [SDK quickstart](https://xpell.ai/getting-started/#install-sdk)
 - [Xpell 2.1.0 release and full package list](https://xpell.ai/releases/2.1.0/)

@@ -6,7 +6,8 @@ For a new project, start with the Markdown guide below. It maps npm packages to 
 
 ## Start building
 
-- [Build with Xpell: agent quickstart](https://xpell.ai/agents/index.md): Create a Git project with the pinned SDK and verify it without API keys.
+- [Quickstart for coding assistants](https://xpell.ai/agents/index.md): Create a Git project with the pinned SDK and verify it without API keys.
+- [Run your first XAgent](https://xpell.ai/agents/hello-xagent/): Run one local mock turn with the published XAgent ADK. No API key.
 - [SDK quickstart](https://xpell.ai/getting-started/#install-sdk): Run the first Xpell app in Node.js.
 - [Xpell 2.1.0 release notes](https://xpell.ai/releases/2.1.0/): Released features and all 12 versioned npm packages.
 - [Architecture](https://xpell.ai/architecture/): Runtime building blocks, system compositions, and what is still illustrative.

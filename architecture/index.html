@@ -42,11 +42,11 @@
       <section class="section" id="building-blocks">
         <div class="section-header"><h2>What each building block does</h2></div>
         <dl class="runtime-foundations">
-          <div><dt>Runtime</dt><dd>Xpell Core defines shared execution contracts. XNode hosts server-side application behavior.</dd></div>
-          <div><dt>Modules and objects</dt><dd>Modules group behavior. Objects provide a common model for things the runtime manages.</dd></div>
-          <div><dt>Data</dt><dd>XData reads and updates shared in-process state. An application chooses its own persistent store.</dd></div>
-          <div><dt>Events</dt><dd>Publish changes and subscribe to them so components can react without directly calling one another.</dd></div>
-          <div><dt>Communication</dt><dd>Wormholes carries messages between Xpell clients and servers. XMCP exposes selected capabilities to compatible clients.</dd></div>
+          <div><dt><svg class="capability-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="../assets/img/capability-icons.svg#runtime"></use></svg><span>Runtime</span></dt><dd>Xpell Core defines shared execution contracts. XNode hosts server-side application behavior.</dd></div>
+          <div><dt><svg class="capability-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="../assets/img/capability-icons.svg#modules"></use></svg><span>Modules and objects</span></dt><dd>Modules group behavior. Objects provide a common model for things the runtime manages.</dd></div>
+          <div><dt><svg class="capability-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="../assets/img/capability-icons.svg#data"></use></svg><span>Data</span></dt><dd>XData reads and updates shared in-process state. An application chooses its own persistent store.</dd></div>
+          <div><dt><svg class="capability-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="../assets/img/capability-icons.svg#events"></use></svg><span>Events</span></dt><dd>Publish changes and subscribe to them so components can react without directly calling one another.</dd></div>
+          <div><dt><svg class="capability-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="../assets/img/capability-icons.svg#communication"></use></svg><span>Communication</span></dt><dd>Wormholes carries messages between Xpell clients and servers. XMCP exposes selected capabilities to compatible clients.</dd></div>
         </dl>
         <p class="artifact-note"><a href="../releases/2.1.0/#packages">See the released packages and their npm links</a></p>
       </section>
@@ -61,6 +61,12 @@
           <li><strong>Wormholes transport</strong><span>Passes the request and the response.</span></li>
           <li><strong>XNode server</strong><span>Runs application behavior in modules.</span></li>
         </ol>
+        <article class="card capability-card enhancement-card" id="interfaces-3d">
+          <svg class="capability-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="../assets/img/capability-icons.svg#spatial"></use></svg>
+          <h3>Browser views and interactive 3D</h3>
+          <p><code>@xpell/ui</code> provides browser views for 2D interfaces. <a href="https://www.npmjs.com/package/@xpell/3d/v/2.1.0"><code>@xpell/3d@2.1.0</code></a> is the released Three.js-based layer for interactive 3D scenes.</p>
+          <p><a href="../examples/dynasphere.html">See DynaSphere, a historical 3D example</a></p>
+        </article>
         <p class="artifact-note"><a href="../examples/">See the example collection</a> · <a href="../getting-started/">Run the verified Core example</a></p>
       </section>
 
@@ -74,7 +80,7 @@
           <li><strong>Host policy</strong><span>Chooses capabilities and handles approvals for supported changes.</span></li>
           <li><strong>Tool or service</strong><span>Executes permitted work and returns a result.</span></li>
         </ol>
-        <p class="artifact-note">The <a href="../releases/2.1.0/">2.1.0 release notes</a> describe the published ADK and scoped MCP proposals.</p>
+        <p class="artifact-note">The <a href="../releases/2.1.0/">2.1.0 release notes</a> describe the published ADK and scoped MCP proposals. <a href="../agents/hello-xagent/">Run your first XAgent</a> with a mock channel and no API key.</p>
       </section>
 
       <section class="section" id="agent-communication">
@@ -132,10 +138,10 @@
         <div class="team-board">
           <div class="team-lead"><span>HUMAN LEAD</span><strong>Set the goal, review the evidence, approve what goes live.</strong></div>
           <ul class="team-roles">
-            <li><strong>Development</strong><span>Implement a scoped change and show the diff.</span><small>Example: Codex</small></li>
-            <li><strong>Quality assurance</strong><span>Check behavior, reproduce failures and record results.</span><small>Examples: Codex, GitHub checks</small></li>
-            <li><strong>Release &amp; publishing</strong><span>Prepare notes and a release candidate for human review.</span><small>Examples: ChatGPT, GitHub</small></li>
-            <li><strong>DevOps</strong><span>Prepare deployment and rollback; wait for approval.</span><small>Examples: Codex, GitHub workflows</small></li>
+            <li><svg class="capability-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="../assets/img/capability-icons.svg#dev"></use></svg><strong>Development</strong><span>Implement a scoped change and show the diff.</span><small>Example: Codex</small></li>
+            <li><svg class="capability-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="../assets/img/capability-icons.svg#qa"></use></svg><strong>Quality assurance</strong><span>Check behavior, reproduce failures and record results.</span><small>Examples: Codex, GitHub checks</small></li>
+            <li><svg class="capability-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="../assets/img/capability-icons.svg#release"></use></svg><strong>Release &amp; publishing</strong><span>Prepare notes and a release candidate for human review.</span><small>Examples: ChatGPT, GitHub</small></li>
+            <li><svg class="capability-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="../assets/img/capability-icons.svg#devops"></use></svg><strong>DevOps</strong><span>Prepare deployment and rollback; wait for approval.</span><small>Examples: Codex, GitHub workflows</small></li>
           </ul>
           <div class="team-evidence"><strong>Shared task and evidence</strong><span>For example: a GitHub issue, proposed changes, test results and a recorded approval.</span></div>
         </div>

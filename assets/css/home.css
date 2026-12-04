@@ -1387,3 +1387,21 @@ figure.runtime-map { margin: 0; min-width: 0; }
 @media (prefers-reduced-motion: reduce) {
   .xnet-packet { animation: none; }
 }
+
+/* Consistent decorative line icons. Text carries all labels. */
+.capability-icon {
+  display: block;
+  width: 26px;
+  height: 26px;
+  flex: 0 0 26px;
+  color: var(--accent);
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.capability-card > .capability-icon, .team-roles .capability-icon { margin-bottom: 8px; }
+.capability-card a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+.runtime-foundations dt { display: flex; gap: 11px; align-items: center; }
+.enhancement-card { margin-top: 20px; }
