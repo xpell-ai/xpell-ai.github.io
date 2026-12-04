@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Xpell Architecture | Building Blocks and Systems</title>
+  <meta name="description" content="See how Xpell runtime components combine into apps, agents, and human-led workflows.">
+  <link rel="canonical" href="https://xpell.ai/architecture/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Xpell Architecture | Building Blocks and Systems">
+  <meta property="og:description" content="Learn the building blocks, see three system compositions, and find a place to contribute.">
+  <meta property="og:url" content="https://xpell.ai/architecture/">
+  <link rel="stylesheet" href="../assets/css/home.css">
+</head>
+<body>
+  <div class="launch-shell architecture-page">
+    <header class="site-nav">
+      <a class="site-brand" href="../">
+        <div class="site-brand-mark"><img src="https://avatars.githubusercontent.com/u/245213194?s=200&amp;v=4" alt=""></div>
+        <div class="site-brand-copy"><strong>Xpell</strong><span>Architecture</span></div>
+      </a>
+      <nav class="site-nav-links" aria-label="Primary navigation">
+        <a href="#building-blocks">Building blocks</a>
+        <a href="#agent-communication">Agent communication</a>
+        <a href="#agent-team">Agent team</a>
+        <a href="#contributing">Contribute</a>
+        <a class="nav-cta" href="../getting-started/">Start building</a>
+      </nav>
+    </header>
+    <main>
+      <section class="hero getting-started-hero">
+        <div class="hero-wrap">
+          <div class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span><span>Xpell architecture</span></div>
+          <h1>From building blocks to connected systems.</h1>
+          <p>Run behavior, keep state explicit, react to events and connect components. Start small and add only the pieces your system needs.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#building-blocks">Explore the building blocks</a>
+            <a class="btn btn-secondary" href="#agent-team">See the human-led team</a>
+          </div>
+        </div>
+      </section>
+      <section class="section" id="building-blocks">
+        <div class="section-header"><h2>What each building block does</h2></div>
+        <dl class="runtime-foundations">
+          <div><dt><svg class="capability-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="../assets/img/capability-icons.svg#runtime"></use></svg><span>Runtime</span></dt><dd>Xpell Core defines shared execution contracts. XNode hosts server-side application behavior.</dd></div>
+          <div><dt><svg class="capability-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="../assets/img/capability-icons.svg#modules"></use></svg><span>Modules and objects</span></dt><dd>Modules group behavior. Objects provide a common model for things the runtime manages.</dd></div>
+          <div><dt><svg class="capability-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="../assets/img/capability-icons.svg#data"></use></svg><span>Data</span></dt><dd>XData reads and updates shared in-process state. An application chooses its own persistent store.</dd></div>
+          <div><dt><svg class="capability-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="../assets/img/capability-icons.svg#events"></use></svg><span>Events</span></dt><dd>Publish changes and subscribe to them so components can react without directly calling one another.</dd></div>
+          <div><dt><svg class="capability-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="../assets/img/capability-icons.svg#communication"></use></svg><span>Communication</span></dt><dd>Wormholes carries messages between Xpell clients and servers. XMCP exposes selected capabilities to compatible clients.</dd></div>
+        </dl>
+        <p class="artifact-note"><a href="../releases/2.1.0/#packages">See the released packages and their npm links</a></p>
+      </section>
+
+      <section class="section" id="application">
+        <div class="section-header"><p class="runtime-label">Composition 01 · Released building blocks</p>
+          <h2>An app with a browser interface and server services</h2>
+          <p>A browser view sends a request, server modules apply the rules, and the UI shows the resulting state.</p>
+        </div>
+        <ol class="system-flow">
+          <li><strong>XUI browser view</strong><span>Renders the interface and handles interaction.</span></li>
+          <li><strong>Wormholes transport</strong><span>Passes the request and the response.</span></li>
+          <li><strong>XNode server</strong><span>Runs application behavior in modules.</span></li>
+        </ol>
+        <article class="card capability-card enhancement-card" id="interfaces-3d">
+          <svg class="capability-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="../assets/img/capability-icons.svg#spatial"></use></svg>
+          <h3>Browser views and interactive 3D</h3>
+          <p><code>@xpell/ui</code> provides browser views for 2D interfaces. <a href="https://www.npmjs.com/package/@xpell/3d/v/2.1.0"><code>@xpell/3d@2.1.0</code></a> is the released Three.js-based layer for interactive 3D scenes.</p>
+          <p><a href="../examples/dynasphere.html">See DynaSphere, a historical 3D example</a></p>
+        </article>
+        <p class="artifact-note"><a href="../examples/">See the example collection</a> · <a href="../getting-started/">Run the verified Core example</a></p>
+      </section>
+
+      <section class="section" id="agent">
+        <div class="section-header"><p class="runtime-label">Composition 02 · Released building blocks</p>
+          <h2>An agent connected to tools and systems</h2>
+          <p>XAgent provides the agent runtime. Your application exposes the tools it wants the agent to use, and may expose selected operations through XMCP.</p>
+        </div>
+        <ol class="system-flow">
+          <li><strong>XAgent</strong><span>Uses the host’s available tools.</span></li>
+          <li><strong>Host policy</strong><span>Chooses capabilities and handles approvals for supported changes.</span></li>
+          <li><strong>Tool or service</strong><span>Executes permitted work and returns a result.</span></li>
+        </ol>
+        <p class="artifact-note">The <a href="../releases/2.1.0/">2.1.0 release notes</a> describe the published ADK and scoped MCP proposals. <a href="../agents/hello-xagent/">Run your first XAgent</a> with a mock channel and no API key.</p>
+      </section>
+
+      <section class="section" id="agent-communication">
+        <div class="section-header">
+          <p class="runtime-label planned">Development demonstration · Separate from the npm SDK</p>
+          <h2>How XAgents communicate over XNet</h2>
+          <p>One XAgent sends a message to another over XNet. A mailbox queues the message, the receiving agent processes it, and XNet records a processing receipt. A reply, if the agent sends one, is a separate message.</p>
+        </div>
+        <figure class="hero-visual runtime-map xnet-map" aria-labelledby="xnet-map-heading">
+          <div class="visual-topline"><span id="xnet-map-heading">XAgent → XNet → XAgent</span></div>
+          <svg class="runtime-art xnet-art" viewBox="0 0 570 186" role="img" aria-labelledby="xnet-art-title xnet-art-desc">
+            <title id="xnet-art-title">Message and processing receipt over XNet</title>
+            <desc id="xnet-art-desc">On the upper path, the sending XAgent's message goes through the XNet mailbox to a receiving XAgent. The lower path represents the processing receipt. This is an illustration, not a live connection.</desc>
+            <defs>
+              <marker id="xnet-send-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#6aa9ff"/></marker>
+              <marker id="xnet-receipt-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#65d49b"/></marker>
+            </defs>
+            <g class="xnet-routes">
+              <g class="xnet-route-message" marker-end="url(#xnet-send-arrow)"><path d="M126 81H204"/><path d="M361 81H439"/></g>
+              <g class="xnet-route-receipt" marker-end="url(#xnet-receipt-arrow)"><path d="M443 116H365"/><path d="M209 116H130"/></g>
+            </g>
+            <g class="runtime-packets xnet-packets" aria-hidden="true">
+              <circle class="xnet-packet" cx="128" cy="81" r="5" style="--xnet-step:0s;--xnet-travel:76px"/>
+              <circle class="xnet-packet" cx="362" cy="81" r="5" style="--xnet-step:1.1s;--xnet-travel:76px"/>
+              <circle class="xnet-packet xnet-receipt" cx="441" cy="116" r="5" style="--xnet-step:2.6s;--xnet-travel:-76px"/>
+              <circle class="xnet-packet xnet-receipt" cx="208" cy="116" r="5" style="--xnet-step:3.7s;--xnet-travel:-77px"/>
+            </g>
+            <g class="xnet-node">
+              <rect x="6" y="57" width="120" height="84" rx="12"/>
+              <text x="66" y="91">XAgent</text><text class="xnet-role" x="66" y="119">Sender</text>
+            </g>
+            <g class="xnet-node xnet-mailbox">
+              <rect x="209" y="51" width="152" height="96" rx="12"/>
+              <text x="285" y="91">XNet</text><text class="xnet-role" x="285" y="119">Mailbox</text>
+            </g>
+            <g class="xnet-node">
+              <rect x="444" y="57" width="120" height="84" rx="12"/>
+              <text x="504" y="91">XAgent</text><text class="xnet-role" x="504" y="119">Receiver</text>
+            </g>
+            <text class="xnet-label-message" x="285" y="30">Message →</text>
+            <text class="xnet-label-receipt" x="285" y="174">← Processing receipt</text>
+          </svg>
+          <figcaption class="runtime-map-caption">
+            <div><span>Illustration of a demonstrated development flow. XNet is not one of the 12 packages in the 2.1.0 SDK release.</span></div>
+            <button type="button" class="runtime-motion-toggle" hidden>Pause animation</button>
+          </figcaption>
+        </figure>
+      </section>
+
+      <section class="section agent-team" id="agent-team">
+        <div class="section-header"><p class="runtime-label planned">Composition 03 · Illustrative workflow</p>
+          <h2>A person leading a team of agents</h2>
+          <p>One goal, four roles. People and agents can work from the same task and evidence, even when their work happens in different tools.</p>
+        </div>
+        <div class="team-board">
+          <div class="team-lead"><span>HUMAN LEAD</span><strong>Set the goal, review the evidence, approve what goes live.</strong></div>
+          <ul class="team-roles">
+            <li><svg class="capability-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="../assets/img/capability-icons.svg#dev"></use></svg><strong>Development</strong><span>Implement a scoped change and show the diff.</span><small>Example: Codex</small></li>
+            <li><svg class="capability-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="../assets/img/capability-icons.svg#qa"></use></svg><strong>Quality assurance</strong><span>Check behavior, reproduce failures and record results.</span><small>Examples: Codex, GitHub checks</small></li>
+            <li><svg class="capability-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="../assets/img/capability-icons.svg#release"></use></svg><strong>Release &amp; publishing</strong><span>Prepare notes and a release candidate for human review.</span><small>Examples: ChatGPT, GitHub</small></li>
+            <li><svg class="capability-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="../assets/img/capability-icons.svg#devops"></use></svg><strong>DevOps</strong><span>Prepare deployment and rollback; wait for approval.</span><small>Examples: Codex, GitHub workflows</small></li>
+          </ul>
+          <div class="team-evidence"><strong>Shared task and evidence</strong><span>For example: a GitHub issue, proposed changes, test results and a recorded approval.</span></div>
+        </div>
+        <div class="loop-compare team-status">
+          <article class="card"><h3>Available in the SDK</h3>
+            <p>Runtime components, agent tools and host-controlled proposals for supported write operations.</p>
+          </article>
+          <article class="card"><h3>Demonstrated with people in the loop</h3>
+            <p>People have coordinated coding, verification and release work through scoped GitHub issues, test evidence and explicit approvals.</p>
+          </article>
+          <article class="card"><h3>Illustrated, not shipped as a package</h3>
+            <p>The diagram is one possible setup. It is not a turnkey Codex, ChatGPT or GitHub integration, autonomous reviewer or deployment system.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="section" id="contributing">
+        <div class="section-header"><h2>Run it, extend it, contribute</h2>
+          <p>Try the quickstart, then pick a component. Start with its README and follow its contribution guidelines if provided.</p>
+        </div>
+        <div class="feature-grid">
+          <article class="card"><h3>Understand</h3><p>Find runtime objects, data and events in <a href="https://github.com/xpell-ai/xpell-core">Xpell Core</a>.</p></article>
+          <article class="card"><h3>Extend</h3><p>Explore a browser feature in <a href="https://github.com/xpell-ai/xpell-ui">XUI</a> or a server feature in <a href="https://github.com/xpell-ai/xnode">XNode</a>.</p></article>
+          <article class="card"><h3>Contribute</h3><p>Use the relevant repository to report a reproducible issue, suggest an improvement or propose a change.</p></article>
+        </div>
+        <div class="hero-actions contribution-actions"><a class="btn btn-primary" href="../getting-started/">Start building</a>
+          <a class="btn btn-secondary" href="https://github.com/xpell-ai">View on GitHub</a></div>
+      </section>
+
+      <section class="section" id="licensing">
+        <div class="section-header"><h2>Open-source and service boundaries</h2>
+          <p>All 12 packages in the <a href="../releases/2.1.0/#packages">2.1.0 SDK release</a> declare MIT. For source and dependencies, use the license shipped with the relevant component. <a href="https://github.com/xpell-ai/Visual-Xpell/blob/main/LICENSE">Visual Xpell has its own MIT license</a> and is not a package in that SDK release.</p>
+          <p>Third-party tools and hosted services have their own terms. For commercial solutions, integration, deployment, or services, visit <a href="https://aimeverse.com/">AIME Technologies</a>.</p>
+        </div>
+      </section>
+    </main>
+    <footer class="site-footer"><div>Xpell · The open runtime</div>
+      <div class="site-footer-links"><a href="../">Overview</a><a href="../getting-started/">Start building</a><a href="../releases/2.1.0/">Release notes</a><a href="https://aimeverse.com/">AIME Technologies</a></div>
+    </footer>
+  </div>
+  <script src="../assets/js/runtime-motion.js" defer></script>
+</body>
+</html>

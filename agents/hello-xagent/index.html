@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Run Your First XAgent | xpell.ai</title>
+  <meta name="description" content="Install the released XAgent ADK, start a local XAgent, and run one mock turn without an API key or model provider.">
+  <link rel="canonical" href="https://xpell.ai/agents/hello-xagent/">
+  <link rel="describedby" href="../../llms.txt">
+  <link rel="stylesheet" href="../../assets/css/home.css">
+</head>
+<body>
+  <div class="launch-shell getting-started-page">
+    <header class="site-nav">
+      <a class="site-brand" href="../../"><div class="site-brand-copy"><strong>Xpell</strong><span>XAgent ADK</span></div></a>
+      <nav class="site-nav-links" aria-label="Primary navigation">
+        <a href="../">Coding assistant quickstart</a><a href="../../architecture/#agent">Agent architecture</a><a href="../../releases/2.1.0/">Release notes</a>
+      </nav>
+    </header>
+    <main>
+      <section class="hero getting-started-hero">
+        <div class="hero-wrap">
+          <div class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span><span>Released SDK · Local mock example</span></div>
+          <h1>Run your first XAgent</h1>
+          <p>Start a real XAgent with the published ADK, send one test message through its mock channel, and read the deterministic reply. No API key, model provider, XNet setup, or deployed service is involved.</p>
+          <div class="hero-actions"><a class="btn btn-primary" href="#run">Run the example</a><a class="btn btn-secondary" href="hello-agent.mjs" download>Download the example</a></div>
+        </div>
+      </section>
+      <section class="section sdk-quickstart" id="run">
+        <div class="section-header">
+          <h2>Install the packages and run one turn</h2>
+          <p>Use Node.js 22.23.1 for this tested path. A fresh npm install needs registry access; running the example makes no external model calls. XNode includes the native <code>better-sqlite3</code> dependency; platforms without a prebuilt binary may require a local build toolchain.</p>
+        </div>
+        <article class="card command-card">
+          <h3>1. Create a local project</h3>
+          <pre class="command-block"><code>mkdir hello-xagent
+cd hello-xagent
+npm init -y
+npm install --save-exact @xpell/agent@2.1.0 @xpell/node@2.1.0</code></pre>
+          <h3>2. Save <a href="hello-agent.mjs" download><code>hello-agent.mjs</code></a> in that directory</h3>
+          <pre class="command-block"><code>import { mkdtemp, rm } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { createAgent, mockChannel, mockTextModel } from '@xpell/agent/adk';
+
+const folder = await mkdtemp(join(tmpdir(), 'xagent-hello-'));
+const agent = createAgent({
+  _name: 'hello-agent',
+  _model: mockTextModel({ _text: 'Hello from XAgent' }),
+  _channel: mockChannel({ _id: 'local' }),
+  _host: {
+    _work_folder: join(folder, 'runtime'),
+    _listen: { _host: '127.0.0.1', _port: 0 },
+  },
+  _plugins: [],
+});
+try {
+  await agent.start();
+  const turn = await agent.testTurn({ _text: 'Hello' });
+  console.log(turn);
+} finally {
+  try { await agent.close(); }
+  finally { await rm(folder, { recursive: true, force: true }); }
+}</code></pre>
+          <h3>3. Run it</h3>
+          <pre class="command-block"><code>node hello-agent.mjs</code></pre>
+          <p>Expected reply: <code>Hello from XAgent</code>. You may also see XNode startup logs. The runtime opens a temporary loopback listener, shuts down after the turn, and deletes its own temporary directory.</p>
+        </article>
+      </section>
+      <section class="section">
+        <div class="section-header">
+          <h2>What this example covers</h2>
+          <p>This example verifies the agent lifecycle and mock channel. The mock model returns a fixed string and does not call a tool. For released tool and host APIs, see the <a href="../../releases/2.1.0/#whats-new">2.1.0 release notes</a> and the versioned <a href="https://www.npmjs.com/package/@xpell/agent/v/2.1.0">npm package</a>.</p>
+        </div>
+        <article class="card command-card">
+          <h3>Optional: run a read tool on its own</h3>
+          <p>The installed package also includes a separate synthetic read-tool example. It uses a policy-scoped registry without a model or running agent host.</p>
+          <pre class="command-block"><code>node node_modules/@xpell/agent/examples/read-tools.mjs</code></pre>
+          <p>Expected result: <code>{"text":"hello"}</code>.</p>
+        </article>
+      </section>
+    </main>
+    <footer class="site-footer"><div>Xpell · XAgent ADK</div><div class="site-footer-links"><a href="../">Quickstart for coding assistants</a><a href="https://github.com/xpell-ai/xagent">XAgent source</a></div></footer>
+  </div>
+</body>
+</html>

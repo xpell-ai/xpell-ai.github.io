@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Xpell 2.1.0 Release Notes | xpell.ai</title>
+  <meta name="description" content="Xpell 2.1.0 introduces public XAgent ADK modules, scoped MCP proposals, XUI refresh updates, and opt-in File Service media policies.">
+  <link rel="canonical" href="https://xpell.ai/releases/2.1.0/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Xpell 2.1.0 Release Notes">
+  <meta property="og:description" content="Twelve TypeScript SDK packages, now available on npm.">
+  <meta property="og:url" content="https://xpell.ai/releases/2.1.0/">
+  <meta property="og:image" content="https://avatars.githubusercontent.com/u/245213194?s=200&amp;v=4">
+  <link rel="stylesheet" href="../../assets/css/home.css">
+</head>
+<body>
+  <div class="launch-shell release-page">
+    <header class="site-nav">
+      <a class="site-brand" href="../../">
+        <div class="site-brand-mark"><img src="https://avatars.githubusercontent.com/u/245213194?s=200&amp;v=4" alt=""></div>
+        <div class="site-brand-copy"><strong>Xpell</strong><span>Release notes</span></div>
+      </a>
+      <nav class="site-nav-links" aria-label="Primary navigation">
+        <a href="../../">Overview</a>
+        <a href="#packages">Packages</a>
+        <a class="nav-cta" href="../../getting-started/">Quickstart</a>
+      </nav>
+    </header>
+    <main>
+      <section class="hero getting-started-hero">
+        <div class="hero-wrap">
+          <div class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span><span>SDK release · Available on npm</span></div>
+          <h1>Xpell 2.1.0</h1>
+          <p>Twelve TypeScript SDK packages for real-time applications and AI agents. Start with one package or combine the modules your project needs.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="../../getting-started/">Run the quickstart</a>
+            <a class="btn btn-secondary" href="#packages">Browse the packages</a>
+          </div>
+        </div>
+      </section>
+      <section class="section" id="whats-new">
+        <div class="section-header"><h2>What changed</h2></div>
+        <div class="feature-grid">
+          <article class="card"><h3>XAgent ADK</h3><p>New public entry points separate host integration, tools, Actions, plugins, and tool loops. Supported Actions can prepare changes for confirmation before execution; durable Actions are opt-in. <a href="../../agents/hello-xagent/">Run a local XAgent</a> to try the lifecycle.</p></article>
+          <article class="card"><h3>Scoped MCP writes</h3><p>Explicitly exposed operations can prepare bounded proposals. The host still owns authorization, confirmation, and execution.</p></article>
+          <article class="card"><h3>XUI view refresh</h3><p>Changed server-rendered views can reload, and cached views remain available when a bootstrap fetch fails.</p></article>
+          <article class="card"><h3>File Service media policies</h3><p>Opt-in application-scoped video and image policies preserve legacy defaults and FileRef V1. If you use <code>@xpell/file-service</code> at <code>^0.1</code>, review the new version before changing your dependency.</p></article>
+        </div>
+      </section>
+      <section class="section" id="packages">
+        <div class="section-header"><h2>Packages on npm</h2><p>All packages below were published at 2.1.0 under MIT. The links pin the exact release.</p></div>
+        <ul class="release-package-list">
+            <li><a href="https://www.npmjs.com/package/@xpell/core/v/2.1.0"><code>@xpell/core</code></a><span>State, events, objects and runtime contracts.</span></li>
+            <li><a href="https://www.npmjs.com/package/@xpell/node-core/v/2.1.0"><code>@xpell/node-core</code></a><span>Shared Node.js runtime components.</span></li>
+            <li><a href="https://www.npmjs.com/package/@xpell/node/v/2.1.0"><code>@xpell/node</code></a><span>The XNode server runtime and Wormholes transport.</span></li>
+            <li><a href="https://www.npmjs.com/package/@xpell/ui/v/2.1.0"><code>@xpell/ui</code></a><span>Browser views and the XUI runtime.</span></li>
+            <li><a href="https://www.npmjs.com/package/@xpell/3d/v/2.1.0"><code>@xpell/3d</code></a><span>The Three.js-based spatial layer.</span></li>
+            <li><a href="https://www.npmjs.com/package/@xpell/xdashboard/v/2.1.0"><code>@xpell/xdashboard</code></a><span>Dashboard UI components.</span></li>
+            <li><a href="https://www.npmjs.com/package/@xpell/file-service/v/2.1.0"><code>@xpell/file-service</code></a><span>File and media handling with app-scoped policy.</span></li>
+            <li><a href="https://www.npmjs.com/package/@xpell/agent/v/2.1.0"><code>@xpell/agent</code></a><span>Agent runtime and public ADK modules.</span></li>
+            <li><a href="https://www.npmjs.com/package/@xpell/agent-channels/v/2.1.0"><code>@xpell/agent-channels</code></a><span>Channel adapters, including Telegram and WhatsApp.</span></li>
+            <li><a href="https://www.npmjs.com/package/@xpell/mcp/v/2.1.0"><code>@xpell/mcp</code></a><span>Scoped Model Context Protocol integration.</span></li>
+            <li><a href="https://www.npmjs.com/package/@xpell/vibe/v/2.1.0"><code>@xpell/vibe</code></a><span>XVibe planning and validation components.</span></li>
+            <li><a href="https://www.npmjs.com/package/@xpell/xai-providers/v/2.1.0"><code>@xpell/xai-providers</code></a><span>Model provider integrations.</span></li>
+        </ul>
+        <p class="artifact-note">The registry-only quickstart was verified using Node.js 22.23.1. Hosted services and the Visual Xpell editor are not SDK packages in this release.</p>
+      </section>
+    </main>
+    <footer class="site-footer"><div>Xpell Runtime &amp; SDK</div><div class="site-footer-links"><a href="../../">Overview</a><a href="../../examples/">Examples</a><a href="https://github.com/xpell-ai">GitHub</a></div></footer>
+  </div>
+</body>
+</html>

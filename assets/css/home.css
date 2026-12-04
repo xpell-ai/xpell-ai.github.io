@@ -1286,3 +1286,122 @@ iframe:focus-visible {
     transform: none;
   }
 }
+.hero-note a, .artifact-note a, .sdk-quickstart .card a { text-decoration: underline; text-underline-offset: 0.18em; }
+.legacy-anchor { display: block; }
+.getting-started-hero#visual-preview h2 { margin: 0; font-size: clamp(28px, 4vw, 44px); letter-spacing: -0.04em; }
+.release-package-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 245px), 1fr)); gap: 12px; list-style: none; padding: 0; }
+.release-package-list li { background: var(--surface-soft); border: 1px solid var(--border); border-radius: 14px; padding: 14px; min-width: 0; }
+.release-package-list li a { display: inline-block; color: var(--accent); text-decoration: underline; text-underline-offset: 0.18em; overflow-wrap: anywhere; }
+.release-package-list li span { display: block; margin-top: 6px; color: var(--muted); font-size: 14px; }
+
+.sdk-quickstart .command-block + h3 { margin-top: 20px; }
+
+/* Open-runtime overview and architecture */
+.open-runtime-hero h1 { font-size: clamp(40px, 4.6vw, 56px); line-height: 1.03; }
+.open-runtime-hero .runtime-kicker { margin: 0 0 16px; color: var(--accent); font-size: 17px; font-weight: 700; }
+.open-runtime-hero .runtime-start-note { margin: 0 0 14px; color: var(--muted-strong); font-size: 13px; }
+.runtime-inline-links { display: flex; flex-wrap: wrap; gap: 12px 24px; font-size: 15px; }
+.runtime-inline-links a, .example-card > a,
+.architecture-page .card a, #licensing a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+/* The drawing is static without JavaScript or when reduced motion is requested. */
+figure.runtime-map { margin: 0; min-width: 0; }
+.runtime-map .visual-topline { margin-bottom: 12px; }
+.runtime-art { display: block; width: 100%; height: auto; max-height: 320px; }
+.runtime-art text { font: 650 18px ui-sans-serif, system-ui, sans-serif; text-anchor: middle; fill: #eef2f7; }
+.runtime-tracks { fill: none; stroke: #526e8c; stroke-width: 2; }
+.runtime-packets { fill: none; stroke: #92ceff; stroke-width: 3; stroke-linecap: round; opacity: 0; }
+.runtime-packets path { stroke-dasharray: 9 91; animation: runtime-signal 2.8s linear infinite paused; }
+.runtime-packets path:nth-child(2) { animation-delay: -1.5s; }
+.runtime-packets path:nth-child(3) { stroke: #8ae6af; animation-delay: -.8s; }
+.runtime-packets path:nth-child(4) { stroke: #8ae6af; animation-delay: -2.2s; }
+.runtime-satellite { animation: runtime-float 6s ease-in-out var(--motion-delay) infinite paused; }
+.runtime-satellite rect { fill: #142236; stroke: #4e719b; stroke-width: 1.3; }
+.runtime-chip-side { fill: #162f49; stroke: #729dd0; stroke-width: 1.4; }
+.runtime-chip-top { fill: url(#runtime-art-chip); stroke: #a5ccff; stroke-width: 1.6; }
+.runtime-chip-mark { fill: none; stroke: #a4e6bd; stroke-width: 1.5; }
+.runtime-art .runtime-chip-label { paint-order: stroke; stroke: #142236; stroke-width: 3; }
+.runtime-map-caption { display: flex; gap: 10px 14px; justify-content: space-between; flex-wrap: wrap; align-items: end; margin-top: 12px; }
+.runtime-map-caption div { display: grid; gap: 4px; }
+.runtime-map-caption div > span { color: var(--muted); font-size: 12px; }
+.runtime-map-caption a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; font-size: 14px; }
+.runtime-motion-toggle { min-height: 36px; border: 1px solid var(--border-strong); border-radius: 6px; color: var(--fg); background: var(--surface); padding: 6px 10px; cursor: pointer; }
+.runtime-motion-toggle:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+@keyframes runtime-signal { to { stroke-dashoffset: -100; } }
+@keyframes runtime-float { 50% { transform: translateY(-3px); } }
+@media (prefers-reduced-motion: no-preference) {
+  .runtime-map[data-runtime-motion] .runtime-packets { opacity: 1; }
+  .runtime-map[data-runtime-motion="running"] :is(.runtime-satellite, .runtime-packets path) { animation-play-state: running; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .runtime-motion-toggle { display: none; }
+  .runtime-satellite, .runtime-packets path { animation: none; }
+}
+.runtime-label, .card .runtime-label { color: var(--accent2); font-size: 12px; text-transform: uppercase; letter-spacing: .08em; font-weight: 700; margin: 0 0 10px; }
+.runtime-label.planned, .card .runtime-label.planned { color: #e5c48c; }
+.example-card { display: flex; flex-direction: column; }
+.example-card > a { align-self: flex-start; margin-top: auto; padding: 10px 0 0; }
+.runtime-release { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+.runtime-release h2 { margin: 0 0 8px; }
+.runtime-foundations { display: grid; gap: 1px; margin: 0; padding: 1px; border-radius: var(--radius); background: var(--border); overflow: hidden; }
+.runtime-foundations > div { display: grid; grid-template-columns: minmax(160px, 1fr) 3fr; gap: 8px 20px; background: var(--surface); padding: 16px; }
+.runtime-foundations dt, .system-flow strong { font-weight: 700; }
+.runtime-foundations dd, .system-flow span, .team-roles span, .team-evidence span { margin: 0; color: var(--muted-strong); line-height: 1.55; }
+.system-flow, .team-roles { padding: 0; margin: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 12px; }
+.system-flow li, .team-roles li { display: grid; align-content: start; gap: 6px; padding: 17px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); }
+.team-board { display: grid; gap: 12px; padding: 18px; background: var(--bg-deep); border: 1px solid var(--border-strong); border-radius: 12px; }
+.team-lead, .team-evidence { display: grid; gap: 6px; padding: 16px; border-radius: var(--radius); background: var(--surface); }
+.team-lead { border: 1px solid rgba(106,169,255,.35); background: var(--accent-soft); }
+.team-lead > span, .team-roles small { color: var(--accent); font-size: 12px; }
+.team-lead > span { letter-spacing: .08em; font-weight: 700; }
+.team-status { grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); margin-top: 14px; }
+.contribution-actions { margin-top: 18px; }
+@media (max-width: 760px) {
+  .open-runtime-hero h1 { font-size: clamp(34px, 9.2vw, 46px); }
+  .runtime-foundations > div { grid-template-columns: 1fr; }
+  .team-board { padding: 12px; }
+}
+
+/* XNet: trace a message across the mailbox, then the processing receipt back. */
+.xnet-map { max-width: 770px; }
+.xnet-map .runtime-map-caption > div { flex: 1 1 280px; }
+.xnet-art text { font-size: 25px; }
+.xnet-art .xnet-role { font-size: 21px; fill: #b0bfd1; }
+.xnet-art .xnet-label-message { fill: #a4d1ff; }
+.xnet-art .xnet-label-receipt { fill: #9ae8b6; }
+.xnet-node rect { fill: #142236; stroke: #4e719b; stroke-width: 1.5; }
+.xnet-mailbox rect { fill: #17314b; stroke: #7da9db; }
+.xnet-routes { fill: none; stroke-width: 2.5; }
+.xnet-route-message { stroke: #6aa9ff; }
+.xnet-route-receipt { stroke: #65d49b; }
+.xnet-packet { fill: #bce1ff; stroke: none; opacity: 0; animation: xnet-packet 5s linear var(--xnet-step) infinite both paused; }
+.xnet-receipt { fill: #adf3c9; }
+@keyframes xnet-packet {
+  0% { opacity: 0; transform: translateX(0); }
+  3% { opacity: 1; }
+  17% { opacity: 1; }
+  20%, 100% { opacity: 0; transform: translateX(var(--xnet-travel)); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .runtime-map[data-runtime-motion="running"] .xnet-packet { animation-play-state: running; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .xnet-packet { animation: none; }
+}
+
+/* Consistent decorative line icons. Text carries all labels. */
+.capability-icon {
+  display: block;
+  width: 26px;
+  height: 26px;
+  flex: 0 0 26px;
+  color: var(--accent);
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.capability-card > .capability-icon, .team-roles .capability-icon { margin-bottom: 8px; }
+.capability-card a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+.runtime-foundations dt { display: flex; gap: 11px; align-items: center; }
+.enhancement-card { margin-top: 20px; }

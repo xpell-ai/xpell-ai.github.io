@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Quickstart for Coding Assistants | xpell.ai</title>
+  <meta name="description" content="Help a developer or coding assistant find Xpell on GitHub, create a Git project and verify its first app with the released Xpell 2.1.0 SDK.">
+  <link rel="canonical" href="https://xpell.ai/agents/">
+  <link rel="alternate" type="text/markdown" href="index.md">
+  <link rel="describedby" href="../llms.txt">
+  <link rel="stylesheet" href="../assets/css/home.css">
+</head>
+<body>
+  <div class="launch-shell">
+    <header class="site-nav">
+      <div class="site-brand"><div class="site-brand-copy"><strong>Xpell</strong><span>Coding assistant quickstart</span></div></div>
+      <nav class="site-nav-links" aria-label="Primary navigation">
+        <a href="../">Overview</a>
+        <a href="../architecture/">Architecture</a>
+        <a href="../releases/2.1.0/">Release notes</a>
+        <a href="https://github.com/xpell-ai">GitHub</a>
+      </nav>
+    </header>
+    <main>
+      <section class="hero getting-started-hero">
+        <div class="hero-wrap">
+          <div class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span><span>Developer guide · Released SDK 2.1.0</span></div>
+          <h1>Quickstart for coding assistants</h1>
+          <p>A starting point for developers and coding assistants such as Codex and ChatGPT. Find the right code on GitHub, start a Git project and run your first Xpell app without an API key.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#minimal-project">Run the example</a>
+            <a class="btn btn-secondary" href="index.md">Read as Markdown</a>
+          </div>
+        </div>
+      </section>
+      <section class="section" id="source">
+        <div class="section-header"><h2>Find the right source</h2><p>Install released packages from npm in your own project. Clone a component repository to inspect or contribute to its source. Use the installed package's types and exports for exact API names, because a GitHub default branch may be ahead of npm.</p></div>
+        <div class="feature-grid">
+          <article class="card"><h3>Core runtime</h3><p><code>@xpell/core@2.1.0</code> for data, events, modules and objects. <a href="https://github.com/xpell-ai/xpell-core">Xpell Core source</a>.</p></article>
+          <article class="card"><h3>Browser UI</h3><p><code>@xpell/ui@2.1.0</code> for browser views. <a href="https://github.com/xpell-ai/xpell-ui">XUI source</a>.</p></article>
+          <article class="card"><h3>Server runtime</h3><p><code>@xpell/node@2.1.0</code> for Node.js services and Wormholes transport. <a href="https://github.com/xpell-ai/xnode">XNode source</a>.</p></article>
+          <article class="card"><h3>Tool-using agents</h3><p><a href="https://www.npmjs.com/package/@xpell/agent/v/2.1.0"><code>@xpell/agent@2.1.0</code></a> for agent development. See <a href="https://github.com/xpell-ai/xagent">XAgent source</a> and <a href="../releases/2.1.0/#whats-new">released ADK features</a>.</p></article>
+        </div>
+      </section>
+      <section class="section" id="minimal-project">
+        <div class="section-header"><h2>Create and verify a minimal project</h2><p>Use Git, npm, and Node.js. The example was tested on Node.js 22.23.1. Run the commands in a directory where you can create a new project.</p></div>
+        <article class="card command-card">
+          <pre class="command-block"><code>mkdir xpell-first-app
+cd xpell-first-app
+git init
+printf 'node_modules/\n' &gt; .gitignore
+npm init -y
+npm install --save-exact @xpell/core@2.1.0
+
+cat &gt; first-app.mjs &lt;&lt;'APP'
+import { XData } from '@xpell/core';
+
+XData.set('orders', 1);
+XData.set('orders', XData.get('orders') + 1);
+console.log('Orders:', XData.get('orders'));
+APP
+
+node first-app.mjs</code></pre>
+          <p>Expected output: <code>Orders: 2</code>. The state is in memory. No AI credentials, server, Visual Xpell editor, or Codex skill is required. Keep the npm lockfile with your app, and keep dependencies out of Git.</p>
+        </article>
+        <p class="artifact-note">This example uses XData, not an agent. To start an actual XAgent, <a href="hello-xagent/">run a local ADK example</a>.</p>
+      </section>
+      <section class="section" id="agent-prompt">
+        <div class="section-header"><h2>Give your coding assistant a concrete task</h2></div>
+        <article class="card">
+          <p>In a new local Git project, follow the <a href="index.md">Xpell quickstart for coding assistants</a> and build the runnable XData example with <code>@xpell/core@2.1.0</code>. Run it and report the observed output and package version. Then explain which Xpell package you would add for my next requirement, using the release notes and versioned API. Do not push or deploy without my approval.</p>
+          <p>For an existing project, have the assistant read the repo's instructions (including <code>AGENTS.md</code> if present), inspect its dependencies, and make the smallest change that meets the task.</p>
+        </article>
+      </section>
+    </main>
+    <footer class="site-footer">
+      <div>Xpell · The open runtime</div>
+      <div class="site-footer-links"><a href="../getting-started/">SDK Quickstart</a><a href="../llms.txt">AI documentation index</a><a href="../releases/2.1.0/#packages">All SDK packages</a></div>
+    </footer>
+  </div>
+</body>
+</html>
