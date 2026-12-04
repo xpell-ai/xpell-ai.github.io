@@ -22,7 +22,7 @@
   "@type": "SoftwareApplication",
   "name": "Xpell",
   "alternateName": "Xpell Runtime and SDK",
-  "url": "https://xpell.ai",
+  "url": "https://xpell.ai/",
   "image": "https://avatars.githubusercontent.com/u/245213194?s=200&v=4",
   "description": "The open runtime for apps, agents, and connected systems. A modular foundation for building interfaces, services, and AI agents that work together.",
   "applicationCategory": "DeveloperApplication",
@@ -78,14 +78,14 @@
       <nav class="site-nav-links" aria-label="Primary navigation">
         <a href="architecture/">Architecture</a>
         <a href="#systems">Examples</a>
-        <a href="#demo">Visual Xpell</a>
+        <a href="#visual-xpell">Visual Xpell</a>
         <a href="#contribute">Contribute</a>
         <a class="nav-cta" href="getting-started/">Start building</a>
       </nav>
     </header>
 
     <main id="main">
-      <section class="hero open-runtime-hero" id="visual-xpell">
+      <section class="hero open-runtime-hero">
         <div class="hero-wrap">
           <p class="runtime-kicker">Xpell</p>
           <h1>The open runtime for apps, agents, and connected systems.</h1>
@@ -201,22 +201,21 @@
         </div>
       </section>
 
-      <section class="section" id="demo">
+      <section class="section" id="visual-xpell">
+        <span id="demo" class="legacy-anchor"></span><span id="watch-demo" class="legacy-anchor"></span>
         <span id="videos" class="legacy-anchor"></span><span id="how-it-works" class="legacy-anchor"></span>
         <span id="runtime-difference" class="legacy-anchor"></span>
         <div class="section-header">
-          <p class="runtime-label">Visual Xpell · Development experience</p>
+          <p class="runtime-label">Visual Xpell · Developer preview</p>
           <h2>Build apps while they run.</h2>
-          <p>Watch Visual Xpell use the runtime to inspect a running application, review changes and apply supported updates.</p>
+          <p>Visual Xpell is a development experience built on the Xpell runtime. Instead of only generating source files for the next build, it lets you inspect a running app and apply supported changes after review.</p>
         </div>
-        <div class="demo-video">
-          <iframe width="560" height="315" src="https://www.youtube.com/embed/xkR_2gga9-0?si=zSkmzuV9pyjZ_582"
-            title="YouTube video player" frameborder="0"
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-            referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-
-        </div>
-        <p class="artifact-note"><a href="getting-started/#visual-preview">See the Visual Xpell preview</a> ·
+        <ol class="system-flow" aria-label="Visual Xpell workflow">
+          <li><strong>Describe</strong><span>Tell Visual Xpell what you want to change in the running app.</span></li>
+          <li><strong>Review</strong><span>XVibe helps turn the request into a plan. Inspect the proposed runtime operations before applying them.</span></li>
+          <li><strong>Apply</strong><span>Apply supported updates to views, data structures, or flows, then inspect the result while the app is running.</span></li>
+        </ol>
+        <p class="artifact-note"><a href="getting-started/#visual-preview">Read the developer preview walkthrough</a> ·
           <a href="https://github.com/xpell-ai/Visual-Xpell">View Visual Xpell source</a></p>
       </section>
 
