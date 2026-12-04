@@ -1,0 +1,20 @@
+# Xpell
+
+> The open runtime for apps, agents, and connected systems. Start with the released Xpell 2.1.0 SDK on npm.
+
+For a new project, start with the Markdown guide below. It maps npm packages to public source repositories and includes a minimal project and its expected output. The Visual Xpell walkthrough and earlier Codex skill are previews, not requirements for the released SDK.
+
+## Start building
+
+- [Build with Xpell: agent quickstart](https://xpell.ai/agents/index.md): Create a Git project with the pinned SDK and verify it without API keys.
+- [SDK quickstart](https://xpell.ai/getting-started/#install-sdk): Run the first Xpell app in Node.js.
+- [Xpell 2.1.0 release notes](https://xpell.ai/releases/2.1.0/): Released features and all 12 versioned npm packages.
+- [Architecture](https://xpell.ai/architecture/): Runtime building blocks, system compositions, and what is still illustrative.
+
+## Source on GitHub
+
+- [Xpell Core](https://github.com/xpell-ai/xpell-core): Runtime data, events, modules, and objects.
+- [XUI](https://github.com/xpell-ai/xpell-ui): Browser runtime and views.
+- [XNode](https://github.com/xpell-ai/xnode): Node.js server runtime and Wormholes transport.
+- [XAgent](https://github.com/xpell-ai/xagent): Agent runtime and development kit.
+- [Xpell on GitHub](https://github.com/xpell-ai): Public repositories. Import names must match the installed package version, not necessarily the moving main branch.

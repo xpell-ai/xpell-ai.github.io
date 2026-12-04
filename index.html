@@ -4,24 +4,29 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Visual Xpell — Build Apps While They Run</title>
-  <meta name="description"
-    content="Visual Xpell is an AI-native visual development environment for building and modifying live applications powered by the Xpell Runtime." />
+  <title>Xpell | The Open Runtime</title>
+  <meta name="description" content="The open runtime for apps, agents, and connected systems. A modular foundation for building interfaces, services, and AI agents that work together." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Xpell | The Open Runtime" />
+  <meta property="og:description" content="The open runtime for apps, agents, and connected systems. A modular foundation for building interfaces, services, and AI agents that work together." />
+  <meta property="og:url" content="https://xpell.ai/" />
+  <meta property="og:image" content="https://avatars.githubusercontent.com/u/245213194?s=200&amp;v=4" />
   <link rel="canonical" href="https://xpell.ai/" />
+  <!-- For AI coding assistants: see /llms.txt for the docs index or /agents/index.md for the Git and npm quickstart. -->
+  <link rel="describedby" href="llms.txt" />
   <link rel="icon" href="https://avatars.githubusercontent.com/u/245213194?s=200&amp;v=4" />
   <link rel="stylesheet" href="assets/css/home.css" />
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "SoftwareApplication",
-  "name": "Visual Xpell",
-  "alternateName": "Xpell Runtime",
+  "name": "Xpell",
+  "alternateName": "Xpell Runtime and SDK",
   "url": "https://xpell.ai",
-  "image": "https://xpell.ai/icon-512.png",
-  "description": "Visual Xpell is an AI-native visual development environment for building and modifying live applications powered by the Xpell Runtime.",
+  "image": "https://avatars.githubusercontent.com/u/245213194?s=200&v=4",
+  "description": "The open runtime for apps, agents, and connected systems. A modular foundation for building interfaces, services, and AI agents that work together.",
   "applicationCategory": "DeveloperApplication",
-  "softwareVersion": "2.0.0-developer-preview",
-  "operatingSystem": "Any",
+  "softwareVersion": "2.1.0",
   "author": {
     "@type": "Organization",
     "name": "Aime Technologies",
@@ -43,10 +48,9 @@
     "price": "0",
     "priceCurrency": "USD"
   },
-  "downloadUrl": "https://github.com/xpell-ai/xpell-vibe-starter",
+  "downloadUrl": "https://www.npmjs.com/package/@xpell/core/v/2.1.0",
   "sameAs": [
-    "https://github.com/xpell-ai",
-    "https://github.com/xpell-ai/xpell-vibe-starter"
+    "https://github.com/xpell-ai"
   ]
 }
 </script>
@@ -67,270 +71,188 @@
           <img src="https://avatars.githubusercontent.com/u/245213194?s=200&amp;v=4" alt="Xpell.ai logo" />
         </div>
         <div class="site-brand-copy">
-          <strong>Visual Xpell</strong>
-          <span>Powered by the Xpell Runtime</span>
+          <strong>Xpell</strong>
+          <span>The open runtime</span>
         </div>
       </div>
       <nav class="site-nav-links" aria-label="Primary navigation">
-        <a href="#visual-xpell">Visual Xpell</a>
-        <a href="#how-it-works">How It Works</a>
-        <a href="#features">Features</a>
-        <a href="#xpell-runtime">Xpell Runtime</a>
-        <a href="https://github.com/xpell-ai" target="_blank" rel="noreferrer" data-analytics="download"
-          data-item="github">GitHub</a>
-        <a class="nav-cta" href="#demo" data-analytics="example" data-item="watch-demo-nav">Watch Demo</a>
+        <a href="architecture/">Architecture</a>
+        <a href="#systems">Examples</a>
+        <a href="#demo">Visual Xpell</a>
+        <a href="#contribute">Contribute</a>
+        <a class="nav-cta" href="getting-started/">Start building</a>
       </nav>
     </header>
 
-    <main>
-      <section class="hero" id="visual-xpell">
+    <main id="main">
+      <section class="hero open-runtime-hero" id="visual-xpell">
         <div class="hero-wrap">
-          <div class="eyebrow">
-            <span class="eyebrow-dot" aria-hidden="true">&#8203;</span>
-            <span>AI-Native Visual Development</span>
-          </div>
-          <p class="hero-product">Visual Xpell</p>
-          <h1>Build apps while they run.</h1>
-          <p>Visual Xpell gives developers a visual and conversational interface for creating and modifying live
-            applications powered by the Xpell Runtime.</p>
+          <p class="runtime-kicker">Xpell</p>
+          <h1>The open runtime for apps, agents, and connected systems.</h1>
+          <p>A modular foundation for building interfaces, services, and AI agents that work together.</p>
           <div class="hero-actions">
-            <a class="btn btn-primary" href="#demo" data-analytics="example" data-item="hero-watch-demo">Watch Demo</a>
-            <a class="btn btn-secondary" href="https://github.com/xpell-ai" target="_blank" rel="noreferrer"
-              data-analytics="download" data-item="hero-github">View on GitHub</a>
+            <a class="btn btn-primary" href="architecture/">Explore the architecture</a>
+            <a class="btn btn-secondary" href="getting-started/">Start building</a>
           </div>
-          <div class="hero-note">Powered by the Xpell Runtime</div>
+          <p class="runtime-start-note">TypeScript SDK · Available on npm · No API key for the quickstart</p>
+          <div class="runtime-inline-links">
+            <a href="https://github.com/xpell-ai">View on GitHub</a>
+            <a href="#contribute">Contribute</a>
+          </div>
         </div>
-        <aside class="hero-visual" aria-label="Visual Xpell runtime hierarchy">
+        <figure class="hero-visual runtime-map" aria-labelledby="runtime-map-heading">
           <div class="visual-topline">
-            <img src="https://avatars.githubusercontent.com/u/245213194?s=200&amp;v=4" alt="" aria-hidden="true" />
-            <span>Runtime graph</span>
+            <img src="https://avatars.githubusercontent.com/u/245213194?s=200&amp;v=4" alt="">
+            <span id="runtime-map-heading">Five building blocks</span>
           </div>
-          <div class="runtime-grid" aria-hidden="true">
-            <div class="runtime-node runtime-node-primary">
-              <strong>Visual Xpell</strong>
-              <span>describe + edit</span>
-            </div>
-            <div class="runtime-link"></div>
-            <div class="runtime-node">
-              <strong>XVibe</strong>
-              <span>plan + validate</span>
-            </div>
-            <div class="runtime-link"></div>
-            <div class="runtime-node">
-              <strong>Xpell Runtime</strong>
-              <span>apply live</span>
-            </div>
-          </div>
-          <div class="runtime-objects" aria-hidden="true">
-            <span>views</span>
-            <span>entities</span>
-            <span>flows</span>
-            <span>objects</span>
-          </div>
-        </aside>
+          <svg class="runtime-art" viewBox="0 0 440 286" role="img" aria-labelledby="runtime-art-title runtime-art-desc">
+            <title id="runtime-art-title">How Xpell's building blocks connect</title>
+            <desc id="runtime-art-desc">The runtime runs application behavior. Modules and objects compose it, data holds state, events signal changes, and communication connects clients and services. This is an illustration, not live traffic.</desc>
+            <defs>
+              <radialGradient id="runtime-art-halo">
+                <stop stop-color="#6aa9ff" stop-opacity=".27"/>
+                <stop offset="1" stop-color="#6aa9ff" stop-opacity="0"/>
+              </radialGradient>
+              <linearGradient id="runtime-art-chip" x2="0" y2="1">
+                <stop stop-color="#243953"/>
+                <stop offset="1" stop-color="#111d2d"/>
+              </linearGradient>
+            </defs>
+            <ellipse cx="220" cy="142" rx="184" ry="130" fill="url(#runtime-art-halo)"/>
+            <g class="runtime-tracks">
+              <path d="M220 60V92"/>
+              <path d="M131 137H157L170 146"/>
+              <path d="M271 146L283 137H309"/>
+              <path d="M220 194V226"/>
+            </g>
+            <g class="runtime-packets" aria-hidden="true">
+              <path pathLength="100" d="M220 60V92"/>
+              <path pathLength="100" d="M131 137H157L170 146"/>
+              <path pathLength="100" d="M271 146L283 137H309"/>
+              <path pathLength="100" d="M220 194V226"/>
+            </g>
+            <g class="runtime-satellite" style="--motion-delay: -1.2s">
+              <rect x="123" y="6" width="194" height="54" rx="12"/>
+              <text x="220" y="39">Modules &amp; objects</text>
+            </g>
+            <g class="runtime-satellite" style="--motion-delay: -2.8s">
+              <rect x="5" y="110" width="126" height="54" rx="12"/>
+              <text x="68" y="143">Data</text>
+            </g>
+            <g class="runtime-satellite" style="--motion-delay: -.4s">
+              <rect x="309" y="110" width="126" height="54" rx="12"/>
+              <text x="372" y="143">Events</text>
+            </g>
+            <g class="runtime-satellite" style="--motion-delay: -3.5s">
+              <rect x="123" y="226" width="194" height="54" rx="12"/>
+              <text x="220" y="259">Communication</text>
+            </g>
+            <path class="runtime-chip-side" d="M220 103 272 132 272 165 220 194 168 165 168 132Z"/>
+            <path class="runtime-chip-top" d="M220 92 272 121 220 150 168 121Z"/>
+            <path class="runtime-chip-mark" d="M220 105 248 121 220 137 192 121Z M207 121H233 M220 114V128"/>
+            <text class="runtime-chip-label" x="220" y="172">Runtime</text>
+          </svg>
+          <figcaption class="runtime-map-caption">
+            <div><span>Architecture illustration</span><a href="architecture/">See how the pieces fit <span aria-hidden="true">→</span></a></div>
+            <button type="button" class="runtime-motion-toggle" hidden>Pause animation</button>
+          </figcaption>
+        </figure>
+      </section>
+
+      <section class="section" id="xpell-runtime">
+        <span id="features" class="legacy-anchor"></span><span id="architecture" class="legacy-anchor"></span>
+        <div class="section-header">
+          <h2>Start with the building blocks</h2>
+          <p>The runtime gives modules, objects, data, events and messages a shared model.
+             Use those contracts to build the pieces your system needs and connect them without making every piece the same.</p>
+        </div>
+        <div class="architecture-grid">
+          <article class="card"><h3>Model your system</h3><p>Use Xpell Core for objects, modules, in-process data and events.</p></article>
+          <article class="card"><h3>Run across boundaries</h3><p>Run server logic in XNode. Use Wormholes for messages between the client and server.</p></article>
+          <article class="card"><h3>Add an interface or agent</h3><p>Use XUI for browser views or XAgent for tool-using agents. The host decides what the agent can do.</p></article>
+        </div>
+        <p class="artifact-note"><a href="architecture/">Explore the architecture <span aria-hidden="true">→</span></a></p>
+      </section>
+
+      <section class="section" id="systems">
+        <div class="section-header"><h2>Three ways to put the pieces together</h2>
+          <p>Start with a small system, then add an interface, a service or an agent as you need it.</p>
+        </div>
+        <div class="feature-grid">
+          <article class="card example-card">
+            <p class="runtime-label">Uses released components</p>
+            <h3>An interactive application</h3>
+            <p>An XUI browser interface talks to an XNode service over Wormholes. Server modules handle application logic; views show the resulting state.</p>
+            <a href="architecture/#application">See the app composition <span aria-hidden="true">→</span></a>
+          </article>
+          <article class="card example-card">
+            <p class="runtime-label">Uses released components</p>
+            <h3>An agent with tools</h3>
+            <p>XAgent calls tools exposed by its host. For supported changes, the agent can prepare a proposal and the host keeps approval and execution.</p>
+            <a href="architecture/#agent">See the agent composition <span aria-hidden="true">→</span></a>
+          </article>
+          <article class="card example-card">
+            <p class="runtime-label planned">Illustrative workflow</p>
+            <h3>A person leading an agent team</h3>
+            <p>A human sets a goal. Development, QA, release and operations roles share work and evidence. People make the decisions that move it forward.</p>
+            <a href="architecture/#agent-team">Walk through the team <span aria-hidden="true">→</span></a>
+          </article>
+        </div>
       </section>
 
       <section class="section" id="demo">
+        <span id="videos" class="legacy-anchor"></span><span id="how-it-works" class="legacy-anchor"></span>
+        <span id="runtime-difference" class="legacy-anchor"></span>
         <div class="section-header">
-          <h2>See Visual Xpell in action</h2>
-          <p>Watch an application take shape through visual editing, AI-assisted instructions, and live runtime changes.
-          </p>
+          <p class="runtime-label">Visual Xpell · Development experience</p>
+          <h2>Build apps while they run.</h2>
+          <p>Watch Visual Xpell use the runtime to inspect a running application, review changes and apply supported updates.</p>
         </div>
         <div class="demo-video">
           <iframe width="560" height="315" src="https://www.youtube.com/embed/xkR_2gga9-0?si=zSkmzuV9pyjZ_582"
             title="YouTube video player" frameborder="0"
             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
             referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-          
+
         </div>
-        <ul class="why-list demo-points">
-          <li>Build visually</li>
-          <li>Describe changes naturally</li>
-          <li>Apply changes to the running app</li>
-          <li>Inspect the result immediately</li>
-        </ul>
+        <p class="artifact-note"><a href="getting-started/#visual-preview">See the Visual Xpell preview</a> ·
+          <a href="https://github.com/xpell-ai/Visual-Xpell">View Visual Xpell source</a></p>
       </section>
 
-      <section class="section" id="how-it-works">
-        <div class="section-header">
-          <h2>How It Works</h2>
-          <p>Visual Xpell turns developer intent into reviewed runtime operations before changes are applied.</p>
-        </div>
-        <ol class="flow-list">
-          <li><strong>Describe</strong><span>Tell Visual Xpell what you want to build or change.</span></li>
-          <li><strong>Review</strong><span>Review the application plan and intended runtime operations.</span></li>
-          <li><strong>Apply</strong><span>Create or update views, entities, flows, and application objects.</span></li>
-          <li><strong>Continue Live</strong><span>Use the application immediately and keep evolving it while it
-              runs.</span></li>
-        </ol>
-      </section>
-
-      <section class="section" id="runtime-difference">
-        <div class="section-header">
-          <h2>Not just generated code. A live application runtime.</h2>
-          <p>Traditional AI coding workflows generate files and wait for the next build cycle. Visual Xpell works with
-            the structure of the running application, allowing supported changes to be planned, validated, and applied
-            through the Xpell Runtime.</p>
-        </div>
-        <div class="loop-compare">
-          <article class="card loop-card">
-            <h3>Traditional AI coding</h3>
-            <div class="loop-flow">
-              <span>Prompt</span>
-              <span>Generate files</span>
-              <span>Build</span>
-              <span>Run</span>
-              <span>Repeat</span>
-            </div>
-          </article>
-          <article class="card loop-card xpell-loop-card">
-            <h3>Visual Xpell</h3>
-            <div class="loop-flow">
-              <span>Describe</span>
-              <span>Review</span>
-              <span>Apply to the running application</span>
-            </div>
-          </article>
-        </div>
-        <p class="artifact-note">Visual Xpell is complementary to coding tools, not a replacement for them. Use it to
-          accelerate application structure, CRUD, flows, and interface changes while keeping the underlying project
-          available for normal development, version control, and engineering workflows.</p>
-      </section>
-
-      <section class="section" id="features">
-        <div class="section-header">
-          <h2>Features</h2>
-          <p>Concise runtime capabilities for developers building applications.</p>
-        </div>
-        <div class="feature-grid">
-          <article class="card">
-            <h3>Visual Application Editing</h3>
-            <p>Create and adjust application surfaces through a visual editing experience.</p>
-          </article>
-          <article class="card">
-            <h3>AI-Assisted Planning</h3>
-            <p>Turn natural instructions into reviewed plans before runtime changes are applied.</p>
-          </article>
-          <article class="card">
-            <h3>Runtime CRUD</h3>
-            <p>Create, read, update, and delete supported runtime artifacts through explicit operations.</p>
-          </article>
-          <article class="card">
-            <h3>Application Flows</h3>
-            <p>Compose flows that describe application behavior as structured runtime data.</p>
-          </article>
-          <article class="card">
-            <h3>Deterministic Operations</h3>
-            <p>Plan, validate, and apply changes through explicit runtime contracts.</p>
-          </article>
-          <article class="card">
-            <h3>Extensible Architecture</h3>
-            <p>Build on Xpell modules, object packs, and runtime layers as the application grows.</p>
-          </article>
+      <section class="section" id="release">
+        <div class="card runtime-release">
+          <div><p class="runtime-label">Current SDK release</p><h2>Xpell 2.1.0</h2>
+            <p>12 MIT-licensed npm packages. The SDK quickstart runs locally without an AI key.</p></div>
+          <a class="btn btn-secondary" href="releases/2.1.0/">Read the release notes</a>
         </div>
       </section>
 
-      <section class="section" id="architecture">
-        <div class="section-header">
-          <h2>A visual layer over an AI-native runtime</h2>
-          <p>Visual Xpell is the development experience. Xpell is the runtime powering it. XVibe is the AI planning
-            layer between intent and runtime operations.</p>
-        </div>
-        <div class="layer-stack" aria-label="Visual Xpell architecture hierarchy">
-          <article class="card layer-card">
-            <h3>Visual Xpell</h3>
-            <p>The visual and conversational development experience for building and changing live applications.</p>
-          </article>
-          <div class="layer-arrow" aria-hidden="true">↓</div>
-          <article class="card layer-card">
-            <h3>XVibe</h3>
-            <p>The AI planning layer that helps turn developer intent into reviewed application operations.</p>
-          </article>
-          <div class="layer-arrow" aria-hidden="true">↓</div>
-          <article class="card layer-card">
-            <h3>Xpell Runtime</h3>
-            <p>The live runtime that interprets application structures and applies supported changes.</p>
-          </article>
-          <div class="layer-arrow" aria-hidden="true">↓</div>
-          <article class="card layer-card">
-            <h3>Your Application</h3>
-            <p>The running app developers can use, inspect, and continue evolving.</p>
-          </article>
-        </div>
-      </section>
-
-      <section class="section" id="developer-positioning">
-        <div class="section-header">
-          <h2>Built for developers, not instead of them.</h2>
-          <p>Use Visual Xpell to accelerate application structure, CRUD, flows, and interface changes while keeping the
-            underlying project available for normal development, version control, and engineering workflows.</p>
-        </div>
-      </section>
-
-      <section class="section" id="xpell-runtime">
-        <div class="section-header">
-          <h2>Powered by the Xpell Runtime</h2>
-          <p>Xpell Runtime is the technology beneath Visual Xpell. It keeps application structure explicit, inspectable,
-            and available to normal engineering workflows.</p>
-        </div>
-        <div class="architecture-grid">
-          <article class="card">
-            <h3>@xpell/core</h3>
-            <p>XData 2, Nano-Commands 2, XEM, XModule, and XObject.</p>
-          </article>
-          <article class="card">
-            <h3>@xpell/node</h3>
-            <p>xnode server execution, Wormholes 2 transport, and XDB persistence.</p>
-          </article>
-          <article class="card">
-            <h3>@xpell/ui</h3>
-            <p>XUI, XUIObject, browser runtime views, and client Wormholes.</p>
-          </article>
-          <article class="card">
-            <h3>@xpell/3d</h3>
-            <p>A three.js-based spatial layer for interactive 3D application surfaces.</p>
-          </article>
-        </div>
-        <p class="artifact-note">Why runtime matters: AI can collaborate with a running system instead of only
-          generating source files for a later build cycle.</p>
-      </section>
-
-      <section class="section" id="founder-story">
-        <div class="section-header">
-          <h2>Why Xpell Exists</h2>
-          <p>WordPress made websites editable. Xpell explores making applications editable.</p>
-        </div>
-        <div class="founder-story card">
-          <p>The original goal was reducing the cost and delay of software changes: fewer delivery cycles for simple
-            interface, CRUD, flow, and application structure updates.</p>
-          <p>AI later transformed this runtime direction into an AI-native application platform, with Visual Xpell as
-            the product experience built on top.</p>
-        </div>
-      </section>
-
-      <section class="section final-cta" id="watch-demo">
-        <div class="section-header">
-          <h2>Watch Visual Xpell build on a live runtime.</h2>
+      <section class="section" id="contribute">
+        <span id="developer-positioning" class="legacy-anchor"></span><span id="founder-story" class="legacy-anchor"></span>
+        <div class="section-header"><h2>Build with us</h2>
+          <p>Start with an example, report a reproducible issue, or help improve a package or its docs.</p>
         </div>
         <div class="hero-actions">
-          <a class="btn btn-primary" href="#demo" data-analytics="example" data-item="final-watch-demo">Watch Demo</a>
-          <a class="btn btn-secondary" href="https://github.com/xpell-ai" target="_blank" rel="noreferrer"
-            data-analytics="download" data-item="final-github">Explore Xpell on GitHub</a>
+          <a class="btn btn-primary" href="https://github.com/xpell-ai">View on GitHub</a>
+          <a class="btn btn-secondary" href="architecture/#contributing">Contribute</a>
         </div>
       </section>
     </main>
 
     <footer class="site-footer">
-      <div>Visual Xpell</div>
+      <div>Xpell · The open runtime</div>
       <div class="site-footer-links">
-        <a href="getting-started/">Docs</a>
+        <a href="getting-started/">SDK Quickstart</a>
+        <a href="releases/2.1.0/">Release notes</a>
+        <a href="agents/">For coding agents</a>
         <a href="examples/" data-analytics="example" data-item="examples-footer">Examples</a>
         <a href="https://github.com/xpell-ai" target="_blank" rel="noreferrer" data-analytics="download"
           data-item="github">GitHub</a>
-        <a href="https://aimeverse.com" target="_blank" rel="noreferrer">Created by Aime Technologies</a>
+        <a href="https://aimeverse.com" target="_blank" rel="noreferrer">Commercial solutions &amp; services: AIME Technologies</a>
       </div>
     </footer>
   </div>
+  <script src="assets/js/runtime-motion.js" defer></script>
   <script src="assets/js/analytics.js"></script>
 </body>
 

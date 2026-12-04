@@ -4,8 +4,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Getting Started with Xpell 2 — Runtime Mutation in 5 Minutes</title>
-  <meta name="description" content="Install the Xpell starter, configure your AI key, open Xpell Vibe Studio, and modify a running application with Xpell 2 Developer Preview." />
+  <title>Xpell 2.1.0 SDK Quickstart | xpell.ai</title>
+  <meta name="description" content="Install Xpell Core 2.1.0 from npm and run your first local runtime state update. No AI key or Visual Xpell editor required." />
   <link rel="canonical" href="https://xpell.ai/getting-started/" />
   <link rel="stylesheet" href="../assets/css/home.css" />
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-L4Z7FD82N7"></script>
@@ -26,14 +26,14 @@
         </div>
         <div class="site-brand-copy">
           <strong>Xpell</strong>
-          <span>Xpell 2 Developer Preview</span>
+          <span>SDK Quickstart</span>
         </div>
       </div>
       <nav class="site-nav-links">
-        <a href="../index.html">Xpell</a>
-        <a href="index.html">Docs</a>
+        <a href="../">Xpell</a>
+        <a href="../releases/2.1.0/">Release notes</a>
         <a href="../examples/">Examples</a>
-        <a href="../index.html#videos" data-analytics="example" data-item="videos-nav">Videos</a>
+        <a href="../#videos" data-analytics="example" data-item="videos-nav">Videos</a>
         <a href="https://github.com/xpell-ai" target="_blank" rel="noreferrer" data-analytics="download" data-item="github">GitHub</a>
       </nav>
     </header>
@@ -41,12 +41,48 @@
     <main>
       <section class="hero getting-started-hero">
         <div class="hero-wrap">
+          <div class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span><span>Xpell SDK · 2.1.0</span></div>
+          <h1>Run your first Xpell app</h1>
+          <p>Install Xpell Core from npm and update local runtime state with XData. No AI key, server, or Visual Xpell editor is required.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#install-sdk">Install the SDK</a>
+            <a class="btn btn-secondary" href="#visual-preview">Visual Xpell preview</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="section sdk-quickstart" id="install-sdk">
+        <div class="section-header">
+          <h2>Install Xpell Core 2.1.0</h2>
+          <p>This example uses Node.js 22.23.1 and npm. Open a terminal in a directory where you can create a project.</p>
+        </div>
+        <article class="card command-card">
+          <h3>1. Make a clean project</h3>
+          <pre class="command-block"><code>mkdir xpell-first-app
+cd xpell-first-app
+npm init -y
+npm install --save-exact @xpell/core@2.1.0</code></pre>
+          <h3>2. Create <code>first-app.mjs</code></h3>
+          <pre class="command-block"><code>import { XData } from '@xpell/core';
+
+XData.set('orders', 1);
+XData.set('orders', XData.get('orders') + 1);
+console.log('Orders:', XData.get('orders'));</code></pre>
+          <h3>3. Run it</h3>
+          <pre class="command-block"><code>node first-app.mjs</code></pre>
+          <p>Expected output: <code>Orders: 2</code>. Both updates happen in the same runtime process. XData here is in-memory state, not persistent storage.</p>
+          <p><a href="../releases/2.1.0/">See the full SDK and release notes →</a> · <a href="../agents/">Start a Git project with a coding assistant</a></p>
+        </article>
+      </section>
+
+      <section class="hero getting-started-hero" id="visual-preview">
+        <div class="hero-wrap">
           <div class="eyebrow">
             <span class="eyebrow-dot" aria-hidden="true">&#8203;</span>
             <span>5-minute runtime mutation · Developer Preview</span>
           </div>
-          <h1>Getting Started with Xpell 2</h1>
-          <p>Install the starter, connect your AI provider, open Xpell Vibe Studio, and make your first runtime mutation while the app is running.</p>
+          <h2>Visual Xpell: developer preview</h2>
+          <p>This earlier walkthrough is separate from the released SDK. The starter and AI provider steps below are preview instructions, not required for the SDK quickstart.</p>
           <div class="hero-actions">
             <a class="btn btn-primary" href="https://github.com/xpell-ai/xpell-vibe-starter" target="_blank" rel="noreferrer" data-analytics="download" data-item="starter-repo">Start with the starter repo</a>
             <a class="btn btn-secondary" href="#setup-video" data-analytics="example" data-item="setup-video">Watch setup video</a>
@@ -191,7 +227,7 @@ pnpm install</code></pre>
             <p>Explore focused runtime examples after the starter is running.</p>
             <code>/examples/</code>
           </a>
-          <a class="card entry-card" href="../index.html#videos" data-analytics="example" data-item="videos-getting-started">
+          <a class="card entry-card" href="../#videos" data-analytics="example" data-item="videos-getting-started">
             <h3>Videos</h3>
             <p>Watch published walkthroughs for runtime editing and live mutation.</p>
             <code>#videos</code>
