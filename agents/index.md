@@ -1,6 +1,6 @@
 # Quickstart for coding assistants
 
-This guide is for developers and coding assistants such as Codex or ChatGPT. It uses the released Xpell SDK 2.1.0 from the public npm registry, not the historical Codex skill or Visual Xpell preview.
+This guide is for developers and coding assistants such as Codex or ChatGPT. It uses the released Xpell SDK 2.1.0 from the public npm registry, not the historical Codex skill or Visual Xpell preview. [Xpell 2.2.0](https://xpell.ai/releases/2.2.0/) is the current stable SDK. Keep the 2.1.0 pins below when reproducing this verified quickstart.
 
 ## Find the right repository
 

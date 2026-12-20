@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Xpell 2.0.8 Release Notes | xpell.ai</title>
+  <meta name="description" content="Historical Xpell 2.0.8 SDK notes, exact package versions, and compatibility boundaries for the coordinated November 2026 release.">
+  <link rel="canonical" href="https://xpell.ai/releases/2.0.8/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Xpell 2.0.8 Release Notes">
+  <meta property="og:description" content="Historical Xpell 2.0.8 SDK notes, exact package versions, and compatibility boundaries for the coordinated November 2026 release.">
+  <meta property="og:url" content="https://xpell.ai/releases/2.0.8/">
+  <meta property="og:image" content="https://avatars.githubusercontent.com/u/245213194?s=200&amp;v=4">
+  <link rel="stylesheet" href="../../assets/css/home.css">
+</head>
+<body>
+  <div class="launch-shell release-page">
+    <header class="site-nav">
+      <a class="site-brand" href="../../">
+        <div class="site-brand-mark"><img src="https://avatars.githubusercontent.com/u/245213194?s=200&amp;v=4" alt=""></div>
+        <div class="site-brand-copy"><strong>Xpell</strong><span>Runtime &amp; SDK</span></div>
+      </a>
+      <nav class="site-nav-links" aria-label="Primary navigation">
+        <a href="../../">Overview</a>
+        <a href="../">Releases</a>
+        <a class="nav-cta" href="../../getting-started/">Quickstart</a>
+      </nav>
+    </header>
+    <main>
+      <section class="hero getting-started-hero">
+        <div class="hero-wrap">
+          <div class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span><span>Historical stable SDK · November 2026</span></div>
+          <h1>Xpell 2.0.8 Release Notes</h1>
+          <p>A coordinated baseline for the Core, XNode, UI, 3D and agent packages. File Service was published at 0.1.0 as part of the same release.</p>
+          <div class="hero-actions"><a class="btn btn-primary" href="#packages">Browse historical packages</a> <a class="btn btn-secondary" href="../2.2.0/">See current stable release</a></div>
+        </div>
+      </section>
+      <section class="section" id="whats-new">
+        <div class="section-header"><h2>What changed since 2.0.7</h2></div>
+        <div class="feature-grid">
+          <article class="card"><h3>Core lifecycle and metadata</h3><p>Core added owner-aware start and stop behavior, a running-state check, optional scheduler cancellation, and design metadata for semantic children and slots. <a href="https://github.com/xpell-ai/xpell-core/releases/tag/v2.0.8">Core release notes</a>.</p></article>
+          <article class="card"><h3>XNode integration contracts</h3><p>XNode added contracts for structured AI messages and tools, generation continuation and recovery, document extraction, and SQLite local-unit and backup workflows. <a href="https://github.com/xpell-ai/xnode/releases/tag/v2.0.8">XNode release notes</a>.</p></article>
+          <article class="card"><h3>Agent baseline</h3><p>The release aligned the existing provider-neutral XAgent lifecycle and Channel contracts with XNode 2.0.8. Applications still owned conversation persistence. <a href="https://github.com/xpell-ai/xagent/releases/tag/v2.0.8">XAgent release notes</a>.</p></article>
+        </div>
+      </section>
+      <section class="section" id="packages">
+        <div class="section-header"><h2>Packages on npm</h2><p>These links pin the historical cohort, including File Service 0.1.0.</p></div>
+        <ul class="release-package-list">
+            <li><a href="https://www.npmjs.com/package/@xpell/core/v/2.0.8"><code>@xpell/core</code></a><span>State, events, objects and runtime contracts.</span></li>
+            <li><a href="https://www.npmjs.com/package/@xpell/node-core/v/2.0.8"><code>@xpell/node-core</code></a><span>Shared Node.js runtime components.</span></li>
+            <li><a href="https://www.npmjs.com/package/@xpell/node/v/2.0.8"><code>@xpell/node</code></a><span>The XNode server runtime and Wormholes transport.</span></li>
+            <li><a href="https://www.npmjs.com/package/@xpell/ui/v/2.0.8"><code>@xpell/ui</code></a><span>Browser views and the XUI runtime.</span></li>
+            <li><a href="https://www.npmjs.com/package/@xpell/3d/v/2.0.8"><code>@xpell/3d</code></a><span>The Three.js-based spatial layer.</span></li>
+            <li><a href="https://www.npmjs.com/package/@xpell/xdashboard/v/2.0.8"><code>@xpell/xdashboard</code></a><span>Dashboard UI components.</span></li>
+            <li><a href="https://www.npmjs.com/package/@xpell/file-service/v/0.1.0"><code>@xpell/file-service</code></a><span>File and media handling (0.1.0).</span></li>
+            <li><a href="https://www.npmjs.com/package/@xpell/agent/v/2.0.8"><code>@xpell/agent</code></a><span>Provider-neutral agent runtime.</span></li>
+            <li><a href="https://www.npmjs.com/package/@xpell/agent-channels/v/2.0.8"><code>@xpell/agent-channels</code></a><span>Channel adapters, including Telegram and WhatsApp.</span></li>
+            <li><a href="https://www.npmjs.com/package/@xpell/mcp/v/2.0.8"><code>@xpell/mcp</code></a><span>Scoped Model Context Protocol integration.</span></li>
+            <li><a href="https://www.npmjs.com/package/@xpell/vibe/v/2.0.8"><code>@xpell/vibe</code></a><span>XVibe planning and validation components.</span></li>
+            <li><a href="https://www.npmjs.com/package/@xpell/xai-providers/v/2.0.8"><code>@xpell/xai-providers</code></a><span>Model provider integrations.</span></li>
+        </ul>
+      </section>
+      <section class="section" id="compatibility">
+        <div class="section-header"><h2>Compatibility notes</h2></div>
+        <p>The release checked package exports, declarations and assets in clean npm consumers. Its browser and 3D typing checks used TypeScript 5.9.3; the default TypeScript 7 DOM and 3D combination was not supported for this release. See the <a href="https://github.com/xpell-ai/xpell-3d/blob/f1de0bed6c67e1c13b1f3522f0a08db86bc19ecd/README.md#typescript-browser-compatibility-208">3D compiler notes</a>.</p>
+      </section>
+    </main>
+    <footer class="site-footer">
+      <div>Xpell Runtime &amp; SDK</div>
+      <div class="site-footer-links"><a href="../">Releases</a><a href="../../examples/">Examples</a><a href="https://github.com/xpell-ai">GitHub</a></div>
+    </footer>
+  </div>
+</body>
+</html>
