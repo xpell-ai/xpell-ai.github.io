@@ -112,6 +112,50 @@
 }
 .site-theme select:focus-visible,
 .nav a:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+.site-theme.site-theme-icon-control {
+  position: relative;
+  box-sizing: border-box;
+  display: grid;
+  place-items: center;
+  inline-size: 44px;
+  block-size: 44px;
+  border: 1px solid var(--border-strong);
+  border-radius: 50%;
+  color: var(--text);
+  background: var(--surface);
+}
+.site-theme-icon-control:hover { border-color: currentColor; }
+.site-theme-icon-control:focus-within {
+  outline: 2px solid var(--focus);
+  outline-offset: 3px;
+}
+.site-theme-icon-control span {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  white-space: nowrap;
+  clip-path: inset(50%);
+}
+.site-theme-icon-control select {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  inline-size: 100%;
+  block-size: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+.site-theme-icon {
+  inline-size: 20px;
+  block-size: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
 .nav, .nav-links { flex-wrap: wrap; row-gap: 10px; }
 
 /* The existing white Xpell mark needs a dark tile in both palettes. */
