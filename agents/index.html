@@ -1,82 +1,49 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
+  <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Quickstart for Coding Assistants | xpell.ai</title>
-  <meta name="description" content="Help a developer or coding assistant find Xpell on GitHub, create a Git project and verify its first app with the released Xpell 2.1.0 SDK.">
+  <title>For AI Coding Agents | Xpell</title>
+  <meta name="description" content="Find the package-first Xpell 2.2.0 guides, npm manifests, verified examples, and a fresh-context coding-agent prompt.">
   <link rel="canonical" href="https://xpell.ai/agents/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="For AI Coding Agents | Xpell">
+  <meta property="og:description" content="Find the package-first Xpell 2.2.0 guides, npm manifests, verified examples, and a fresh-context coding-agent prompt.">
+  <meta property="og:url" content="https://xpell.ai/agents/">
+  <meta property="og:image" content="https://avatars.githubusercontent.com/u/245213194?s=200&amp;v=4">
   <link rel="alternate" type="text/markdown" href="index.md">
   <link rel="describedby" href="../llms.txt">
+  <script src="../assets/js/theme.js"></script>
   <link rel="stylesheet" href="../assets/css/home.css">
+  <link rel="stylesheet" href="../assets/css/theme.css">
 </head>
 <body>
-  <div class="launch-shell">
-    <header class="site-nav">
-      <div class="site-brand"><div class="site-brand-copy"><strong>Xpell</strong><span>Coding assistant quickstart</span></div></div>
-      <nav class="site-nav-links" aria-label="Primary navigation">
-        <a href="../">Overview</a>
-        <a href="../architecture/">Architecture</a>
-        <a href="../releases/2.1.0/">Release notes</a>
-        <a href="https://github.com/xpell-ai">GitHub</a>
-      </nav>
-    </header>
-    <main>
-      <section class="hero getting-started-hero">
-        <div class="hero-wrap">
-          <div class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span><span>Developer guide · Released SDK 2.1.0</span></div>
-          <h1>Quickstart for coding assistants</h1>
-          <p>A starting point for developers and coding assistants such as Codex and ChatGPT. Find the right code on GitHub, start a Git project and run your first Xpell app without an API key.</p>
-          <div class="hero-actions">
-            <a class="btn btn-primary" href="#minimal-project">Run the example</a>
-            <a class="btn btn-secondary" href="index.md">Read as Markdown</a>
-          </div>
-        </div>
-      </section>
-      <section class="section" id="source">
-        <div class="section-header"><h2>Find the right source</h2><p>Install released packages from npm in your own project. Clone a component repository to inspect or contribute to its source. Use the installed package's types and exports for exact API names, because a GitHub default branch may be ahead of npm.</p></div>
-        <div class="feature-grid">
-          <article class="card"><h3>Core runtime</h3><p><code>@xpell/core@2.1.0</code> for data, events, modules and objects. <a href="https://github.com/xpell-ai/xpell-core">Xpell Core source</a>.</p></article>
-          <article class="card"><h3>Browser UI</h3><p><code>@xpell/ui@2.1.0</code> for browser views. <a href="https://github.com/xpell-ai/xpell-ui">XUI source</a>.</p></article>
-          <article class="card"><h3>Server runtime</h3><p><code>@xpell/node@2.1.0</code> for Node.js services and Wormholes transport. <a href="https://github.com/xpell-ai/xnode">XNode source</a>.</p></article>
-          <article class="card"><h3>Tool-using agents</h3><p><a href="https://www.npmjs.com/package/@xpell/agent/v/2.1.0"><code>@xpell/agent@2.1.0</code></a> for agent development. See <a href="https://github.com/xpell-ai/xagent">XAgent source</a> and <a href="../releases/2.1.0/#whats-new">released ADK features</a>.</p></article>
-        </div>
-      </section>
-      <section class="section" id="minimal-project">
-        <div class="section-header"><h2>Create and verify a minimal project</h2><p>Use Git, npm, and Node.js. The example was tested on Node.js 22.23.1. Run the commands in a directory where you can create a new project.</p></div>
-        <article class="card command-card">
-          <pre class="command-block"><code>mkdir xpell-first-app
-cd xpell-first-app
-git init
-printf 'node_modules/\n' &gt; .gitignore
-npm init -y
-npm install --save-exact @xpell/core@2.1.0
-
-cat &gt; first-app.mjs &lt;&lt;'APP'
-import { XData } from '@xpell/core';
-
-XData.set('orders', 1);
-XData.set('orders', XData.get('orders') + 1);
-console.log('Orders:', XData.get('orders'));
-APP
-
-node first-app.mjs</code></pre>
-          <p>Expected output: <code>Orders: 2</code>. The state is in memory. No AI credentials, server, Visual Xpell editor, or Codex skill is required. Keep the npm lockfile with your app, and keep dependencies out of Git.</p>
-        </article>
-        <p class="artifact-note">This example uses XData, not an agent. To start an actual XAgent, <a href="hello-xagent/">run a local ADK example</a>.</p>
-      </section>
-      <section class="section" id="agent-prompt">
-        <div class="section-header"><h2>Give your coding assistant a concrete task</h2></div>
-        <article class="card">
-          <p>In a new local Git project, follow the <a href="index.md">Xpell quickstart for coding assistants</a> and build the runnable XData example with <code>@xpell/core@2.1.0</code>. Run it and report the observed output and package version. Then explain which Xpell package you would add for my next requirement, using the release notes and versioned API. Do not push or deploy without my approval.</p>
-          <p>For an existing project, have the assistant read the repo's instructions (including <code>AGENTS.md</code> if present), inspect its dependencies, and make the smallest change that meets the task.</p>
-        </article>
-      </section>
-    </main>
-    <footer class="site-footer">
-      <div>Xpell · The open runtime</div>
-      <div class="site-footer-links"><a href="../getting-started/">SDK Quickstart</a><a href="../llms.txt">AI documentation index</a><a href="../releases/2.1.0/#packages">All SDK packages</a></div>
-    </footer>
-  </div>
+<div class="launch-shell developer-guide">
+  <header class="site-nav">
+    <a class="site-brand" href="../"><span class="site-brand-mark"><img src="https://avatars.githubusercontent.com/u/245213194?s=200&amp;v=4" alt=""></span><span class="site-brand-copy"><strong>Xpell</strong><span>Developer docs</span></span></a>
+    <nav class="site-nav-links" aria-label="Primary navigation">
+      <a href="../getting-started/">Getting Started</a>
+      <a href="../packages/">Packages</a>
+      <a href="../build/">Composition</a>
+      <a href="../releases/">Releases</a>
+        <label class="site-theme" hidden>
+          <span>Theme</span>
+          <select data-theme-select>
+            <option value="system">System</option>
+            <option value="light">Light</option>
+            <option value="dark">Dark</option>
+          </select>
+        </label>
+    </nav>
+  </header>
+  <main id="main">
+    <section class="hero getting-started-hero"><div class="hero-wrap">
+      <p class="runtime-kicker">Xpell SDK · 2.2.0</p>
+      <h1>For AI Coding Agents</h1><p>Find the package-first Xpell 2.2.0 guides, npm manifests, verified examples, and a fresh-context coding-agent prompt.</p>
+    </div></section>
+    <section class="section" id="source"><div class="section-header"><h2>Start with the released SDK</h2></div><p>The open runtime for apps, agents, and connected systems. Use the public npm SDK release 2.2.0 and exact version pins. The no-key agent demo uses Node 22 or 24; validated on Node 24.24.0 and npm 11.21.3.</p><ul><li><a href="../build/agent/">Build an AI Agent</a>: Empty npm project; deterministic 2.2.0 agent, host-controlled read tool, valid and denied cases.</li><li><a href="../getting-started/">Getting Started</a>: Pick the agent, Core app, connected service or Visual Xpell developer preview.</li><li><a href="../packages/">Package catalog</a>: All 12 exact SDK packages, roles, engines, examples and public sources.</li><li><a href="../packages/2.2.0.json">Versioned package manifest inventory</a>: Imports, exports, license and dependency ranges for the exact release.</li><li><a href="../releases/2.2.0/">Xpell 2.2.0 release notes</a>: Stable npm release; separate from the release candidate and editor preview.</li><li><a href="../build/">Composition Guide</a>: Start small and add interfaces, channels, storage and transport only when necessary.</li><li><a href="../build/troubleshooting/">API &amp; Troubleshooting</a>: Actual result/error contracts and the scope of the local fixtures.</li><li><a href="../build/trust/">Security &amp; Trust</a>: Host authorization, durable proposals, and limits of the in-process controls.</li><li><a href="../examples/">Examples</a>: Existing Xpell browser demos and source entry points.</li><li><a href="../agents/index.md">For AI Coding Agents (Markdown)</a>: Plain-text companion and reusable review prompt.</li></ul><p><a href="../build/#skills">Pinned public Skills and compatibility notes</a></p><p>Historical reference: <a href="hello-xagent/">original no-key XAgent 2.1.0 example</a>.</p></section><section class="section" id="minimal-project"><div class="section-header"><h2>Minimal project</h2></div><p>Start with the <a href="../build/agent/#install">agent npm install</a>, then run the <a href="../build/agent/#first-turn">mock turn</a> and <a href="../build/agent/#read-tool">typed tool test</a>. See <a href="../llms.txt">llms.txt</a> for the index.</p></section><section class="section" id="agent-prompt"><div class="section-header"><h2>Fresh-context prompt</h2></div><pre class="command-block" dir="ltr"><code>Using only the public documentation at https://xpell.ai and its linked public resources, build a minimal working AI agent using Xpell 2.2.0. Start from an empty npm project. Run the no-key mock turn and typed read-tool fixture; report commands, versions, observed output and any missing instructions. Do not use private code, paid providers, deploy or publish.</code></pre></section>
+  </main>
+  <footer class="site-footer"><strong>Xpell</strong><div class="site-footer-links"><a href="../agents/">For AI Coding Agents</a><a href="../examples/">Examples</a><a href="https://github.com/xpell-ai">GitHub</a><a href="https://aimeverse.com">Aime Technologies</a></div></footer>
+</div>
 </body>
 </html>

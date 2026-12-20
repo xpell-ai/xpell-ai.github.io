@@ -7,7 +7,9 @@
   <title>Tik-Tak-Toe Example | Xpell Examples</title>
   <meta name="description" content="Tik-Tak-Toe example overview built with Xpell UI runtime contracts." />
   <link rel="canonical" href="https://xpell.ai/examples/ttt.html" />
+  <script src="../assets/js/theme.js"></script>
   <link rel="stylesheet" href="../css/main.css" />
+  <link rel="stylesheet" href="../assets/css/theme.css">
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-L4Z7FD82N7"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
@@ -36,6 +38,14 @@
         <a href="../#visual-xpell" data-analytics="example" data-item="visual-xpell-nav">Visual Xpell</a>
         <a href="https://github.com/xpell-ai" target="_blank" rel="noreferrer" data-analytics="download" data-item="github">GitHub</a>
       </nav>
+        <label class="site-theme" hidden>
+          <span>Theme</span>
+          <select data-theme-select>
+            <option value="system">System</option>
+            <option value="light">Light</option>
+            <option value="dark">Dark</option>
+          </select>
+        </label>
     </header>
 
     <header class="ttt-header">

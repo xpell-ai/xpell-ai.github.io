@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Security &amp; Trust | Xpell</title>
+  <meta name="description" content="Understand the Xpell 2.2.0 host authorization boundary and verify a local prepare, cancel and confirm fixture.">
+  <link rel="canonical" href="https://xpell.ai/build/trust/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Security &amp; Trust | Xpell">
+  <meta property="og:description" content="Understand the Xpell 2.2.0 host authorization boundary and verify a local prepare, cancel and confirm fixture.">
+  <meta property="og:url" content="https://xpell.ai/build/trust/">
+  <meta property="og:image" content="https://avatars.githubusercontent.com/u/245213194?s=200&amp;v=4">
+  <link rel="describedby" href="../../llms.txt">
+  <script src="../../assets/js/theme.js"></script>
+  <link rel="stylesheet" href="../../assets/css/home.css">
+  <link rel="stylesheet" href="../../assets/css/theme.css">
+</head>
+<body>
+<div class="launch-shell developer-guide">
+  <header class="site-nav">
+    <a class="site-brand" href="../../"><span class="site-brand-mark"><img src="https://avatars.githubusercontent.com/u/245213194?s=200&amp;v=4" alt=""></span><span class="site-brand-copy"><strong>Xpell</strong><span>Developer docs</span></span></a>
+    <nav class="site-nav-links" aria-label="Primary navigation">
+      <a href="../../getting-started/">Getting Started</a>
+      <a href="../../packages/">Packages</a>
+      <a href="../../build/">Composition</a>
+      <a href="../../releases/">Releases</a>
+        <label class="site-theme" hidden>
+          <span>Theme</span>
+          <select data-theme-select>
+            <option value="system">System</option>
+            <option value="light">Light</option>
+            <option value="dark">Dark</option>
+          </select>
+        </label>
+    </nav>
+  </header>
+  <main id="main">
+    <section class="hero getting-started-hero"><div class="hero-wrap">
+      <p class="runtime-kicker">Xpell SDK · 2.2.0</p>
+      <h1>Security &amp; Trust</h1><p>Understand the Xpell 2.2.0 host authorization boundary and verify a local prepare, cancel and confirm fixture.</p>
+    </div></section>
+    <section class="section"><div class="section-header"><h2>The host owns identity and permissions</h2></div><p>Authenticate the actor at the application boundary, resolve their application and conversation scope, then bind trusted context on the server. A branded context is not authentication. A provider, tool spec or model output must not mint its own authority.</p>
+ <ul><li><strong>Reads:</strong> the registry is deny-by-default; project and invoke evaluate host policy. A typed schema is not a permission check.</li>
+ <li><strong>Writes:</strong> a durable Action is a separate opt-in API. Prepare records a proposal, not an effect. Present the exact reviewed proposal to the human, then confirm with the corresponding binding and a distinct trusted delivery. Authorize again before execution. Cancel pending work if declined.</li>
+ <li><strong>MCP:</strong> protected exposures may prepare a scoped proposal; the owning host still controls confirmation and execution. See <a href="../../releases/2.1.0/#whats-new">the published introduction</a> and the <a href="../../packages/#mcp">package contract</a>.</li></ul></section><section class="section" id="fixture"><div class="section-header"><h2>Verify the boundary locally</h2></div><p>This is a separate opt-in <strong>local Action fixture</strong>. Its business effect is just a push to an in-memory array. The fixture pretends to confirm to exercise the trusted API; it is not a production consent UI or a model tool loop. The temporary Action profile uses native SQLite.</p><pre class="command-block" dir="ltr"><code>mkdir action-check
+cd action-check
+npm init -y
+npm install --ignore-scripts --save-exact @xpell/agent@2.2.0
+npm rebuild better-sqlite3 --foreground-scripts</code></pre><p>Run the reviewed native install only in this disposable project. Verified on Linux with Node 24.24.0 and <code>better-sqlite3@12.11.1</code>. Save <a href="local-action.mjs" download>local-action.mjs</a> and run:</p><pre class="command-block" dir="ltr"><code>node local-action.mjs</code></pre><pre class="command-block" dir="ltr"><code>Denied: E_ADK_ACTION_DENIED; cancelled: 0 writes; confirmed: 1 write</code></pre><p>The fixture asserts that denied prepare and cancellation leave its business state unchanged. A pending proposal can still create a record in the Action store.</p></section><section class="section"><div class="section-header"><h2>What these controls do not promise</h2></div><ul><li><strong>No sandbox:</strong> reviewed JS runs in-process; a plugin may have ambient access. Deadlines and abort signals are cooperative. Use process isolation and OS-level controls when trust boundaries require them.</li>
+ <li><strong>No global transaction:</strong> Action state and app or external effects need not commit together. Use idempotent effects and evidence-bound reconciliation; never assume exactly-once external execution, automatic rollback or safe retry.</li>
+ <li><strong>No implicit production policy:</strong> keep secrets and private data in the host; choose storage and retention deliberately. XData here is not durable. Back up and rehearse restoring an actual supported storage profile; this quickstart is not backup certification.</li></ul>
+ <p><a href="https://www.npmjs.com/package/@xpell/agent/v/2.2.0">Exact npm release</a> · <a href="../troubleshooting/">API &amp; Troubleshooting</a></p></section>
+  </main>
+  <footer class="site-footer"><strong>Xpell</strong><div class="site-footer-links"><a href="../../agents/">For AI Coding Agents</a><a href="../../examples/">Examples</a><a href="https://github.com/xpell-ai">GitHub</a><a href="https://aimeverse.com">Aime Technologies</a></div></footer>
+</div>
+</body>
+</html>

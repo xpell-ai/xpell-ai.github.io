@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Build a Connected System | Xpell</title>
+  <meta name="description" content="Run a loopback HTTP service using Xpell XWebServer 2.2.0 and read application state from a client.">
+  <link rel="canonical" href="https://xpell.ai/build/connected/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Build a Connected System | Xpell">
+  <meta property="og:description" content="Run a loopback HTTP service using Xpell XWebServer 2.2.0 and read application state from a client.">
+  <meta property="og:url" content="https://xpell.ai/build/connected/">
+  <meta property="og:image" content="https://avatars.githubusercontent.com/u/245213194?s=200&amp;v=4">
+  <link rel="describedby" href="../../llms.txt">
+  <script src="../../assets/js/theme.js"></script>
+  <link rel="stylesheet" href="../../assets/css/home.css">
+  <link rel="stylesheet" href="../../assets/css/theme.css">
+</head>
+<body>
+<div class="launch-shell developer-guide">
+  <header class="site-nav">
+    <a class="site-brand" href="../../"><span class="site-brand-mark"><img src="https://avatars.githubusercontent.com/u/245213194?s=200&amp;v=4" alt=""></span><span class="site-brand-copy"><strong>Xpell</strong><span>Developer docs</span></span></a>
+    <nav class="site-nav-links" aria-label="Primary navigation">
+      <a href="../../getting-started/">Getting Started</a>
+      <a href="../../packages/">Packages</a>
+      <a href="../../build/">Composition</a>
+      <a href="../../releases/">Releases</a>
+        <label class="site-theme" hidden>
+          <span>Theme</span>
+          <select data-theme-select>
+            <option value="system">System</option>
+            <option value="light">Light</option>
+            <option value="dark">Dark</option>
+          </select>
+        </label>
+    </nav>
+  </header>
+  <main id="main">
+    <section class="hero getting-started-hero"><div class="hero-wrap">
+      <p class="runtime-kicker">Xpell SDK · 2.2.0</p>
+      <h1>Build a Connected System</h1><p>Run a loopback HTTP service using Xpell XWebServer 2.2.0 and read application state from a client.</p>
+    </div></section>
+    <section class="section"><div class="section-header"><h2>Connect a client and a service</h2></div><p>Use Node.js 22 or 24 and npm; verified on Node.js 24.24.0. This one-file example uses XWebServer and the Core state it re-exports. The client uses standard <code>fetch</code>, not Wormholes.</p><pre class="command-block" dir="ltr"><code>mkdir connected
+cd connected
+npm init -y
+npm install --ignore-scripts --save-exact @xpell/node@2.2.0</code></pre><h3>Create <code>connected.mjs</code></h3><pre class="command-block" dir="ltr"><code>import { mkdtemp, rm } from &#x27;node:fs/promises&#x27;;
+import { tmpdir } from &#x27;node:os&#x27;;
+import { join } from &#x27;node:path&#x27;;
+import { XData, XWebServer } from &#x27;@xpell/node&#x27;;
+
+const work = await mkdtemp(join(tmpdir(), &#x27;xpell-connected-&#x27;));
+const web = new XWebServer();
+try {
+  web.init(work);
+  web.load();
+  Object.assign(web._web_settings, {
+    &#x27;listen-host&#x27;: &#x27;127.0.0.1&#x27;,
+    &#x27;http-port&#x27;: 0,
+    &#x27;enable-ssl&#x27;: false,
+    &#x27;enable-wormhole&#x27;: false,
+  });
+  XData.set(&#x27;orders&#x27;, 2);
+  web.useRoutes(app =&gt; app.get(&#x27;/orders&#x27;, (_req, res) =&gt; {
+    res.json({ orders: XData.get(&#x27;orders&#x27;) });
+  }));
+  await web.start();
+  const address = web._web_server?.address();
+  if (!address || typeof address === &#x27;string&#x27;) throw new Error(&#x27;No local HTTP address&#x27;);
+  const response = await fetch(`http://127.0.0.1:${address.port}/orders`);
+  if (!response.ok) throw new Error(`HTTP ${response.status}`);
+  console.log(JSON.stringify(await response.json()));
+} finally {
+  try { await web.stop(); }
+  finally { await rm(work, { recursive: true, force: true }); }
+}</code></pre><p><a href="connected.mjs" download>Download connected.mjs</a></p><pre class="command-block" dir="ltr"><code>node connected.mjs</code></pre><p>Expected: <code>{"orders":2}</code>. The OS selects an ephemeral port. The server is bound to loopback, SSL and Wormholes are disabled, and the file cleans up its own temporary directory.</p></section><section class="section"><div class="section-header"><h2>When you need live messages</h2></div><p>Use the <a href="https://github.com/xpell-ai/xnode/tree/main/docs/Wormholes">XNode Wormholes reference</a> and the <a href="../../packages/#ui">XUI client exports</a> for a browser-to-server connection. Match examples to 2.2.0 before using them. Do not expose this local demo to the internet; real deployments must define authentication, resource authorization and network exposure.</p><p><a href="../trust/">Security &amp; Trust</a></p></section>
+  </main>
+  <footer class="site-footer"><strong>Xpell</strong><div class="site-footer-links"><a href="../../agents/">For AI Coding Agents</a><a href="../../examples/">Examples</a><a href="https://github.com/xpell-ai">GitHub</a><a href="https://aimeverse.com">Aime Technologies</a></div></footer>
+</div>
+</body>
+</html>

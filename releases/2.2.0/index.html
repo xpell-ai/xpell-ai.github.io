@@ -11,7 +11,9 @@
   <meta property="og:description" content="Xpell 2.2.0 ships paced server frames, PostgreSQL support in XNode, and stricter filename validation across a coordinated npm SDK release.">
   <meta property="og:url" content="https://xpell.ai/releases/2.2.0/">
   <meta property="og:image" content="https://avatars.githubusercontent.com/u/245213194?s=200&amp;v=4">
+  <script src="../../assets/js/theme.js"></script>
   <link rel="stylesheet" href="../../assets/css/home.css">
+  <link rel="stylesheet" href="../../assets/css/theme.css">
 </head>
 <body>
   <div class="launch-shell release-page">
@@ -24,6 +26,14 @@
         <a href="../../">Overview</a>
         <a href="../">Releases</a>
         <a class="nav-cta" href="../../getting-started/">Quickstart</a>
+        <label class="site-theme" hidden>
+          <span>Theme</span>
+          <select data-theme-select>
+            <option value="system">System</option>
+            <option value="light">Light</option>
+            <option value="dark">Dark</option>
+          </select>
+        </label>
       </nav>
     </header>
     <main>
@@ -32,7 +42,7 @@
           <div class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span><span>Stable SDK · December 13, 2026</span></div>
           <h1>Xpell 2.2.0 Release Notes</h1>
           <p>A coordinated release of twelve SDK packages, with a more efficient server loop and PostgreSQL support for XNode applications.</p>
-          <div class="hero-actions"><a class="btn btn-primary" href="#packages">Browse packages</a> <a class="btn btn-secondary" href="../../agents/hello-xagent/">Try the pinned XAgent example</a></div>
+          <div class="hero-actions"><a class="btn btn-primary" href="#packages">Browse packages</a> <a class="btn btn-secondary" href="../../build/agent/">Build an AI Agent on 2.2.0</a></div>
         </div>
       </section>
       <section class="section" id="whats-new">
@@ -92,7 +102,7 @@
       <section class="section" id="upgrade">
         <div class="section-header"><h2>Install and upgrade</h2></div>
         <pre><code>npm install --save-exact @xpell/core@2.2.0</code></pre>
-        <p>The release was checked in clean registry-only installs and on native Linux and macOS. Pin the packages your app uses and verify app behavior before switching a live deployment. The <a href="../../getting-started/">SDK quickstart</a> and <a href="../../agents/hello-xagent/">no-key XAgent example</a> are separately verified at 2.1.0 and keep those pins.</p>
+        <p>The release was checked in clean registry-only installs and on native Linux and macOS. Pin the packages your app uses and verify app behavior before switching a live deployment. Use the <a href="../../getting-started/">2.2.0 SDK quickstarts</a> and <a href="../../packages/">package catalog</a>. The original <a href="../../agents/hello-xagent/">2.1.0 example</a> remains available at its historical pin.</p>
       </section>
       <section class="section" id="release-candidate">
         <div class="section-header"><h2>Earlier preview: 2.2.0-rc.1</h2></div>

@@ -15,7 +15,9 @@
   <!-- For AI coding assistants: see /llms.txt for the docs index or /agents/index.md for the Git and npm quickstart. -->
   <link rel="describedby" href="llms.txt" />
   <link rel="icon" href="https://avatars.githubusercontent.com/u/245213194?s=200&amp;v=4" />
+  <script src="assets/js/theme.js"></script>
   <link rel="stylesheet" href="assets/css/home.css" />
+  <link rel="stylesheet" href="assets/css/theme.css">
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -82,6 +84,14 @@
         <a href="#visual-xpell">Visual Xpell</a>
         <a href="#contribute">Contribute</a>
         <a class="nav-cta" href="getting-started/">Start building</a>
+        <label class="site-theme" hidden>
+          <span>Theme</span>
+          <select data-theme-select>
+            <option value="system">System</option>
+            <option value="light">Light</option>
+            <option value="dark">Dark</option>
+          </select>
+        </label>
       </nav>
     </header>
 
@@ -92,11 +102,13 @@
           <h1>The open runtime for apps, agents, and connected systems.</h1>
           <p>A modular foundation for building interfaces, services, and AI agents that work together.</p>
           <div class="hero-actions">
-            <a class="btn btn-primary" href="architecture/">Explore the architecture</a>
+            <a class="btn btn-primary" href="build/agent/">Build an AI Agent</a>
             <a class="btn btn-secondary" href="getting-started/">Start building</a>
           </div>
-          <p class="runtime-start-note">TypeScript SDK · Available on npm · No API key for the quickstart</p>
+          <p class="runtime-start-note">Xpell 2.2.0 on npm · Start from an empty folder · No API key for the quickstart</p>
           <div class="runtime-inline-links">
+            <a href="packages/">Packages</a>
+            <a href="architecture/">Explore the architecture</a>
             <a href="https://github.com/xpell-ai">View on GitHub</a>
             <a href="#contribute">Contribute</a>
           </div>
@@ -111,12 +123,12 @@
             <desc id="runtime-art-desc">The runtime runs application behavior. Modules and objects compose it, data holds state, events signal changes, and communication connects clients and services. This is an illustration, not live traffic.</desc>
             <defs>
               <radialGradient id="runtime-art-halo">
-                <stop stop-color="#6aa9ff" stop-opacity=".27"/>
-                <stop offset="1" stop-color="#6aa9ff" stop-opacity="0"/>
+                <stop stop-color="var(--accent)" stop-opacity=".27"/>
+                <stop offset="1" stop-color="var(--accent)" stop-opacity="0"/>
               </radialGradient>
               <linearGradient id="runtime-art-chip" x2="0" y2="1">
-                <stop stop-color="#243953"/>
-                <stop offset="1" stop-color="#111d2d"/>
+                <stop stop-color="var(--surface-soft)"/>
+                <stop offset="1" stop-color="var(--surface)"/>
               </linearGradient>
             </defs>
             <ellipse cx="220" cy="142" rx="184" ry="130" fill="url(#runtime-art-halo)"/>

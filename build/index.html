@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Composition Guide | Xpell</title>
+  <meta name="description" content="Choose the smallest public Xpell 2.2.0 package set for a local agent, browser application or connected service.">
+  <link rel="canonical" href="https://xpell.ai/build/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Composition Guide | Xpell">
+  <meta property="og:description" content="Choose the smallest public Xpell 2.2.0 package set for a local agent, browser application or connected service.">
+  <meta property="og:url" content="https://xpell.ai/build/">
+  <meta property="og:image" content="https://avatars.githubusercontent.com/u/245213194?s=200&amp;v=4">
+  <link rel="describedby" href="../llms.txt">
+  <script src="../assets/js/theme.js"></script>
+  <link rel="stylesheet" href="../assets/css/home.css">
+  <link rel="stylesheet" href="../assets/css/theme.css">
+</head>
+<body>
+<div class="launch-shell developer-guide">
+  <header class="site-nav">
+    <a class="site-brand" href="../"><span class="site-brand-mark"><img src="https://avatars.githubusercontent.com/u/245213194?s=200&amp;v=4" alt=""></span><span class="site-brand-copy"><strong>Xpell</strong><span>Developer docs</span></span></a>
+    <nav class="site-nav-links" aria-label="Primary navigation">
+      <a href="../getting-started/">Getting Started</a>
+      <a href="../packages/">Packages</a>
+      <a href="../build/">Composition</a>
+      <a href="../releases/">Releases</a>
+        <label class="site-theme" hidden>
+          <span>Theme</span>
+          <select data-theme-select>
+            <option value="system">System</option>
+            <option value="light">Light</option>
+            <option value="dark">Dark</option>
+          </select>
+        </label>
+    </nav>
+  </header>
+  <main id="main">
+    <section class="hero getting-started-hero"><div class="hero-wrap">
+      <p class="runtime-kicker">Xpell SDK · 2.2.0</p>
+      <h1>Composition Guide</h1><p>Choose the smallest public Xpell 2.2.0 package set for a local agent, browser application or connected service.</p>
+    </div></section>
+    <section class="section"><div class="section-header"><h2>Start small</h2></div><div class="developer-card-list">
+ <article class="card"><h3>Agent: one direct dependency</h3><p>Start with <a href="agent/"><code>@xpell/agent</code></a>. The required XNode peer brings Core and server dependencies transitively. The optional XAI providers peer is not needed for the mock turn. The ADK Foundation starts a loopback runtime; the direct read registry does not start a host.</p></article>
+ <article class="card"><h3>Application: Core first</h3><p>Use <a href="application/"><code>@xpell/core</code></a> for runtime state and behavior. For a browser interface, add <code>@xpell/ui</code> in a browser build. Add <code>@xpell/3d</code> or <code>@xpell/xdashboard</code> only to the browser target that needs them.</p></article>
+ <article class="card"><h3>Connected system: add a server boundary</h3><p><a href="connected/"><code>@xpell/node</code></a> supplies server runtime and transport. Give the server its own entry point and work folder. Start with the loopback HTTP exercise; use the version-matched Wormholes and XUI APIs when a client needs real-time messaging.</p></article>
+ </div></section><section class="section"><div class="section-header"><h2>Add optional features deliberately</h2></div><ul>
+ <li><strong>Model and channels:</strong> use <code>@xpell/xai-providers</code> for a configured provider. Add <code>@xpell/agent-channels</code> only for an integration you operate; a provider identity is not automatically an authenticated application owner.</li>
+ <li><strong>Files and storage:</strong> browser-side File Service imports use <code>/client</code> or <code>/shared</code>. Server-scoped files and an initialized storage profile are separate from process-local XData. For XNode PostgreSQL, see the <a href="../releases/2.2.0/#whats-new">release notes</a>; configure and qualify it independently.</li>
+ <li><strong>Tools, actions and transport:</strong> the ADK read registry, the durable Action host and the MCP bridge are separate surfaces. Expose only what the host explicitly authorizes. Chat UI is optional; no XChat public npm compatibility is asserted here.</li>
+ </ul><p><a href="../packages/">Exact dependency ranges and entry points</a></p></section><section class="section"><div class="section-header"><h2>Organize a consumer project</h2></div><pre class="command-block" dir="ltr"><code>package.json
+package-lock.json
+hello-agent.mjs      # one entry point to begin
+read-tool.ts         # optional host-policy fixture
+tsconfig.json        # optional NodeNext TypeScript build</code></pre><p>Start with the <a href="agent/#install">verified npm commands</a>; commit the consumer lock and use <code>npm ci</code> for replay. Use a separate browser entry point when adding UI and do not bundle credentials, Node adapters or an operator work folder into browser assets. Keep configuration in the host. No pnpm prerequisite for the samples.</p></section><section class="section" id="skills"><div class="section-header"><h2>Public skills and references</h2></div><p>Use the exact 2.2.0 tarball declarations for API signatures. Skills help choose an architecture; a skill can describe newer source or a Starter layout that does not exist in an npm-only project.</p><ul>
+ <li>Core: <a href="https://github.com/xpell-ai/skills/tree/bf8bac1ffb317248fa87055a6c24a7c188b96c97/xpell-contract">xpell-contract</a> and <a href="https://github.com/xpell-ai/skills/tree/bf8bac1ffb317248fa87055a6c24a7c188b96c97/xpell-core">xpell-core</a>.</li>
+ <li>Agent: <a href="https://github.com/xpell-ai/skills/tree/bf8bac1ffb317248fa87055a6c24a7c188b96c97/xagent">xagent</a>; for reviewed host plugins, also inspect <a href="https://github.com/xpell-ai/skills/tree/bf8bac1ffb317248fa87055a6c24a7c188b96c97/xagent-plugin">xagent-plugin</a> and its reference files.</li>
+ <li>Browser and server: <a href="https://github.com/xpell-ai/skills/tree/bf8bac1ffb317248fa87055a6c24a7c188b96c97/xpell-ui">xpell-ui</a> and <a href="https://github.com/xpell-ai/skills/tree/bf8bac1ffb317248fa87055a6c24a7c188b96c97/xpell-node">xpell-node</a>.</li></ul>
+ <p>Review the full skill directory and its dependencies before importing it into a client’s supported skill location. This release candidate verified the pinned public files and compatibility of the npm examples; it did not qualify client-specific skill loading. No skill is required to run the examples.</p>
+ <p><a href="../examples/">Browse existing browser examples</a> · <a href="troubleshooting/">API &amp; Troubleshooting</a> · <a href="trust/">Security &amp; Trust</a></p></section>
+  </main>
+  <footer class="site-footer"><strong>Xpell</strong><div class="site-footer-links"><a href="../agents/">For AI Coding Agents</a><a href="../examples/">Examples</a><a href="https://github.com/xpell-ai">GitHub</a><a href="https://aimeverse.com">Aime Technologies</a></div></footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,120 @@
+/* Neutral primitives adapted from OpenAI Apps SDK UI:
+   https://github.com/openai/apps-sdk-ui/blob/main/src/styles/variables-primitive.css
+   Xpell uses blue for links and green only for status/diagram meaning. */
+:root {
+  color-scheme: light;
+  --bg: #ffffff;
+  --bg-deep: #fcfcfc;
+  --surface: #f9f9f9;
+  --surface-soft: #f3f3f3;
+  --text: #0d0d0d;
+  --muted: #5d5d5d;
+  --muted-strong: #303030;
+  --border: #dfdfdf;
+  --border-strong: #b9b9b9;
+  --accent: #0169cc;
+  --accent2: #00692a;
+  --focus: #004f99;
+  --accent-soft: rgba(1,105,204,.09);
+  --accent-line: rgba(1,105,204,.35);
+  --subtle: rgba(13,13,13,.035);
+  --subtle-line: rgba(13,13,13,.22);
+  --shadow-color: rgba(13,13,13,.10);
+  --nav-bg: rgba(255,255,255,.91);
+  --button-bg: #0d0d0d;
+  --button-fg: #ffffff;
+  --diagram-surface: #f3f3f3;
+  --diagram-track: #767676;
+  --caution: #765b00;
+  --danger: #ae2424;
+  --fg: var(--text);
+  --card: var(--surface);
+  --bg-alt: var(--bg-deep);
+  --shadow: 0 20px 60px var(--shadow-color);
+  --shadow-soft: 0 18px 40px var(--shadow-color);
+  --shadow-glow: 0 0 40px var(--accent-soft);
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #212121;
+  --bg-deep: #181818;
+  --surface: #282828;
+  --surface-soft: #303030;
+  --text: #ffffff;
+  --muted: #afafaf;
+  --muted-strong: #cdcdcd;
+  --border: #414141;
+  --border-strong: #767676;
+  --accent: #66b5ff;
+  --accent2: #04b84c;
+  --focus: #66b5ff;
+  --accent-soft: rgba(102,181,255,.12);
+  --accent-line: rgba(102,181,255,.35);
+  --subtle: rgba(255,255,255,.045);
+  --subtle-line: rgba(255,255,255,.26);
+  --shadow-color: rgba(0,0,0,.26);
+  --nav-bg: rgba(33,33,33,.91);
+  --button-bg: #ffffff;
+  --button-fg: #0d0d0d;
+  --diagram-surface: #303030;
+  --diagram-track: #8f8f8f;
+  --caution: #ffc300;
+  --danger: #ff7a7a;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    color-scheme: dark;
+    --bg: #212121;
+    --bg-deep: #181818;
+    --surface: #282828;
+    --surface-soft: #303030;
+    --text: #ffffff;
+    --muted: #afafaf;
+    --muted-strong: #cdcdcd;
+    --border: #414141;
+    --border-strong: #767676;
+    --accent: #66b5ff;
+    --accent2: #04b84c;
+    --focus: #66b5ff;
+    --accent-soft: rgba(102,181,255,.12);
+    --accent-line: rgba(102,181,255,.35);
+    --subtle: rgba(255,255,255,.045);
+    --subtle-line: rgba(255,255,255,.26);
+    --shadow-color: rgba(0,0,0,.26);
+    --nav-bg: rgba(33,33,33,.91);
+    --button-bg: #ffffff;
+    --button-fg: #0d0d0d;
+    --diagram-surface: #303030;
+    --diagram-track: #8f8f8f;
+    --caution: #ffc300;
+    --danger: #ff7a7a;
+  }
+}
+.site-theme {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 6px;
+  color: var(--muted-strong);
+  font: inherit;
+  font-size: 13px;
+}
+.site-theme[hidden] { display: none; }
+.site-theme select {
+  max-width: 100%;
+  min-height: 40px;
+  padding: 6px 8px;
+  border: 1px solid var(--border-strong);
+  border-radius: 8px;
+  color: var(--text);
+  background: var(--surface);
+  font: inherit;
+}
+.site-theme select:focus-visible,
+.nav a:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+.nav, .nav-links { flex-wrap: wrap; row-gap: 10px; }
+
+/* The existing white Xpell mark needs a dark tile in both palettes. */
+.site-brand-mark,
+.visual-topline img,
+.nav .logo { background: #212121; }
