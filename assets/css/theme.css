@@ -61,91 +61,23 @@
   --caution: #ffc300;
   --danger: #ff7a7a;
 }
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme]) {
-    color-scheme: dark;
-    --bg: #212121;
-    --bg-deep: #181818;
-    --surface: #282828;
-    --surface-soft: #303030;
-    --text: #ffffff;
-    --muted: #afafaf;
-    --muted-strong: #cdcdcd;
-    --border: #414141;
-    --border-strong: #767676;
-    --accent: #66b5ff;
-    --accent2: #04b84c;
-    --focus: #66b5ff;
-    --accent-soft: rgba(102,181,255,.12);
-    --accent-line: rgba(102,181,255,.35);
-    --subtle: rgba(255,255,255,.045);
-    --subtle-line: rgba(255,255,255,.26);
-    --shadow-color: rgba(0,0,0,.26);
-    --nav-bg: rgba(33,33,33,.91);
-    --button-bg: #ffffff;
-    --button-fg: #0d0d0d;
-    --diagram-surface: #303030;
-    --diagram-track: #8f8f8f;
-    --caution: #ffc300;
-    --danger: #ff7a7a;
-  }
-}
 .site-theme {
-  display: inline-flex;
-  flex: 0 0 auto;
-  align-items: center;
-  gap: 6px;
-  color: var(--muted-strong);
-  font: inherit;
-  font-size: 13px;
-}
-.site-theme[hidden] { display: none; }
-.site-theme select {
-  max-width: 100%;
-  min-height: 40px;
-  padding: 6px 8px;
-  border: 1px solid var(--border-strong);
-  border-radius: 8px;
-  color: var(--text);
-  background: var(--surface);
-  font: inherit;
-}
-.site-theme select:focus-visible,
-.nav a:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
-.site-theme.site-theme-icon-control {
-  position: relative;
   box-sizing: border-box;
   display: grid;
   place-items: center;
   inline-size: 44px;
   block-size: 44px;
+  padding: 0;
   border: 1px solid var(--border-strong);
   border-radius: 50%;
   color: var(--text);
   background: var(--surface);
-}
-.site-theme-icon-control:hover { border-color: currentColor; }
-.site-theme-icon-control:focus-within {
-  outline: 2px solid var(--focus);
-  outline-offset: 3px;
-}
-.site-theme-icon-control span {
-  position: absolute;
-  inline-size: 1px;
-  block-size: 1px;
-  overflow: hidden;
-  white-space: nowrap;
-  clip-path: inset(50%);
-}
-.site-theme-icon-control select {
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  inline-size: 100%;
-  block-size: 100%;
-  opacity: 0;
   cursor: pointer;
 }
+.site-theme[hidden] { display: none; }
+.site-theme:hover { border-color: currentColor; }
+.site-theme:focus-visible,
+.nav a:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
 .site-theme-icon {
   inline-size: 20px;
   block-size: 20px;
