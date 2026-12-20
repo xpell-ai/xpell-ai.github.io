@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Build an Application | Xpell</title>
+  <meta name="description" content="Start from an empty folder with Xpell Core 2.2.0 and update local application state without a server or an AI key.">
+  <link rel="canonical" href="https://xpell.ai/build/application/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Build an Application | Xpell">
+  <meta property="og:description" content="Start from an empty folder with Xpell Core 2.2.0 and update local application state without a server or an AI key.">
+  <meta property="og:url" content="https://xpell.ai/build/application/">
+  <meta property="og:image" content="https://avatars.githubusercontent.com/u/245213194?s=200&amp;v=4">
+  <link rel="describedby" href="../../llms.txt">
+  <script src="../../assets/js/theme.js"></script>
+  <link rel="stylesheet" href="../../assets/css/home.css">
+  <link rel="stylesheet" href="../../assets/css/theme.css">
+</head>
+<body>
+<div class="launch-shell developer-guide">
+  <header class="site-nav">
+    <a class="site-brand" href="../../"><span class="site-brand-mark"><img src="https://avatars.githubusercontent.com/u/245213194?s=200&amp;v=4" alt=""></span><span class="site-brand-copy"><strong>Xpell</strong><span>Developer docs</span></span></a>
+    <nav class="site-nav-links" aria-label="Primary navigation">
+      <a href="../../getting-started/">Getting Started</a>
+      <a href="../../packages/">Packages</a>
+      <a href="../../build/">Composition</a>
+      <a href="../../releases/">Releases</a>
+        <label class="site-theme" hidden>
+          <span>Theme</span>
+          <select data-theme-select>
+            <option value="system">System</option>
+            <option value="light">Light</option>
+            <option value="dark">Dark</option>
+          </select>
+        </label>
+    </nav>
+  </header>
+  <main id="main">
+    <section class="hero getting-started-hero"><div class="hero-wrap">
+      <p class="runtime-kicker">Xpell SDK · 2.2.0</p>
+      <h1>Build an Application</h1><p>Start from an empty folder with Xpell Core 2.2.0 and update local application state without a server or an AI key.</p>
+    </div></section>
+    <section class="section"><div class="section-header"><h2>Run a Core application</h2></div><p>Use Node.js 22 or 24 and npm; the snippet was verified on Node.js 24.24.0. The <code>.mjs</code> extension makes the file ESM.</p><pre class="command-block" dir="ltr"><code>mkdir application
+cd application
+npm init -y
+npm install --ignore-scripts --save-exact @xpell/core@2.2.0</code></pre><h3>Create <code>first-app.mjs</code></h3><pre class="command-block" dir="ltr"><code>import { XData } from &#x27;@xpell/core&#x27;;
+
+XData.set(&#x27;orders&#x27;, 1);
+XData.set(&#x27;orders&#x27;, XData.get(&#x27;orders&#x27;) + 1);
+console.log(&#x27;Orders:&#x27;, XData.get(&#x27;orders&#x27;));</code></pre><p><a href="first-app.mjs" download>Download first-app.mjs</a></p><pre class="command-block" dir="ltr"><code>node first-app.mjs</code></pre><p>Expected: <code>Orders: 2</code>. XData is process-local here; restarting reruns the script, not a restore.</p></section><section class="section"><div class="section-header"><h2>Add an interface only if needed</h2></div><p>Add <a href="../../packages/#ui"><code>@xpell/ui</code></a> for browser views and <a href="../../packages/#3d"><code>@xpell/3d</code></a> for a 3D scene. Core itself does not render a UI.</p><p><a href="../../examples/">See the existing browser examples</a> · <a href="../connected/">Connect an HTTP client</a></p></section>
+  </main>
+  <footer class="site-footer"><strong>Xpell</strong><div class="site-footer-links"><a href="../../agents/">For AI Coding Agents</a><a href="../../examples/">Examples</a><a href="https://github.com/xpell-ai">GitHub</a><a href="https://aimeverse.com">Aime Technologies</a></div></footer>
+</div>
+</body>
+</html>

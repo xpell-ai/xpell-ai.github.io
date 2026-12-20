@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Build an AI Agent | Xpell</title>
+  <meta name="description" content="Install Xpell Agent 2.2.0 from npm, run a deterministic no-key turn, and verify one typed read tool in an empty project.">
+  <link rel="canonical" href="https://xpell.ai/build/agent/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Build an AI Agent | Xpell">
+  <meta property="og:description" content="Install Xpell Agent 2.2.0 from npm, run a deterministic no-key turn, and verify one typed read tool in an empty project.">
+  <meta property="og:url" content="https://xpell.ai/build/agent/">
+  <meta property="og:image" content="https://avatars.githubusercontent.com/u/245213194?s=200&amp;v=4">
+  <link rel="describedby" href="../../llms.txt">
+  <script src="../../assets/js/theme.js"></script>
+  <link rel="stylesheet" href="../../assets/css/home.css">
+  <link rel="stylesheet" href="../../assets/css/theme.css">
+</head>
+<body>
+<div class="launch-shell developer-guide">
+  <header class="site-nav">
+    <a class="site-brand" href="../../"><span class="site-brand-mark"><img src="https://avatars.githubusercontent.com/u/245213194?s=200&amp;v=4" alt=""></span><span class="site-brand-copy"><strong>Xpell</strong><span>Developer docs</span></span></a>
+    <nav class="site-nav-links" aria-label="Primary navigation">
+      <a href="../../getting-started/">Getting Started</a>
+      <a href="../../packages/">Packages</a>
+      <a href="../../build/">Composition</a>
+      <a href="../../releases/">Releases</a>
+        <label class="site-theme" hidden>
+          <span>Theme</span>
+          <select data-theme-select>
+            <option value="system">System</option>
+            <option value="light">Light</option>
+            <option value="dark">Dark</option>
+          </select>
+        </label>
+    </nav>
+  </header>
+  <main id="main">
+    <section class="hero getting-started-hero"><div class="hero-wrap">
+      <p class="runtime-kicker">Xpell SDK · 2.2.0</p>
+      <h1>Build an AI Agent</h1><p>Install Xpell Agent 2.2.0 from npm, run a deterministic no-key turn, and verify one typed read tool in an empty project.</p>
+    </div></section>
+    <section class="section" id="install"><div class="section-header"><h2>1. Create an empty npm project</h2></div><p>Use Node.js <strong>22 or 24</strong> (the package declares <code>&gt;=22</code>); verified with Node.js <strong>24.24.0</strong> and npm <strong>11.21.3</strong>. No starter, AI key, accounts, or TypeScript compiler for the first example. npm resolves the required XNode peer and its dependencies; do not install UI, channels, or a database separately for this mock turn.</p><pre class="command-block" dir="ltr"><code>mkdir first-agent
+cd first-agent
+npm init -y
+npm pkg set type=module
+npm install --ignore-scripts --save-exact @xpell/agent@2.2.0</code></pre><p><code>--ignore-scripts</code> matches this mock fixture; it is not a recipe for native SQLite setup.</p></section><section class="section" id="first-turn"><div class="section-header"><h2>2. Run one deterministic turn</h2></div><p>Save as <code>hello-agent.mjs</code> next to <code>package.json</code> and <code>package-lock.json</code>. The file opens only a temporary loopback listener; <code>testTurn</code> is local synthetic ingress, not an authenticated chat endpoint.</p><pre class="command-block" dir="ltr"><code>import { mkdtemp, rm } from &#x27;node:fs/promises&#x27;;
+import { tmpdir } from &#x27;node:os&#x27;;
+import { join } from &#x27;node:path&#x27;;
+import { createAgent, mockChannel, mockTextModel } from &#x27;@xpell/agent/adk&#x27;;
+
+const folder = await mkdtemp(join(tmpdir(), &#x27;xagent-hello-&#x27;));
+const agent = createAgent({
+  _name: &#x27;hello-agent&#x27;,
+  _model: mockTextModel({ _text: &#x27;Hello from XAgent&#x27; }),
+  _channel: mockChannel({ _id: &#x27;local&#x27; }),
+  _host: {
+    _work_folder: join(folder, &#x27;runtime&#x27;),
+    _listen: { _host: &#x27;127.0.0.1&#x27;, _port: 0 },
+  },
+  _plugins: [],
+});
+try {
+  await agent.start();
+  const turn = await agent.testTurn({ _text: &#x27;Hello&#x27; });
+  console.log(turn);
+} finally {
+  try { await agent.close(); }
+  finally { await rm(folder, { recursive: true, force: true }); }
+}</code></pre><p><a href="examples/hello-agent.mjs" download>Download hello-agent.mjs</a></p><pre class="command-block" dir="ltr"><code>node hello-agent.mjs</code></pre><p>Expected application line: <code>Hello from XAgent</code>. The runtime may also log a startup notice. The <code>finally</code> closes the agent and removes only this run’s temp folder.</p></section><section class="section" id="read-tool"><div class="section-header"><h2>3. Add a typed read tool</h2></div><p>The mock text model does not call tools. This standalone registry exercise shows the host boundary without a model, network, or database. It checks a synthetic allowlist, rejects invalid input, and asserts that a denied call cannot reach the handler.</p><pre class="command-block" dir="ltr"><code>npm install --ignore-scripts -D --save-exact typescript@5.9.3 @types/node@24.10.1</code></pre><p>Save <a href="examples/read-tool.ts" download>read-tool.ts</a> and <a href="examples/tsconfig.json" download>tsconfig.json</a> in the project root.</p><details><summary>View read-tool.ts</summary><pre class="command-block" dir="ltr"><code>import { strict as assert } from &#x27;node:assert&#x27;;
+import { createToolRegistry, defineTool, ReadToolError } from &#x27;@xpell/agent/adk/tools&#x27;;
+
+let calls = 0;
+const greet = defineTool({
+  _id: &#x27;demo.greet&#x27;, _description: &#x27;Greet a synthetic visitor&#x27;,
+  _effect: &#x27;read&#x27;, _confirmation: &#x27;none&#x27;,
+  _input_schema: {
+    type: &#x27;object&#x27;, additionalProperties: false,
+    properties: { name: { type: &#x27;string&#x27;, minLength: 1, maxLength: 32 } },
+    required: [&#x27;name&#x27;],
+  },
+  _handler: ({ _arguments }) =&gt; {
+    calls++; // Test instrumentation only; no application data is written.
+    return { greeting: `Hello, ${_arguments.name}!` };
+  },
+});
+
+const registry = createToolRegistry({
+  _tools: [greet],
+  _limits: {
+    _timeout_ms: 1000, _max_input_bytes: 256, _max_output_bytes: 256,
+    _max_invocations: 8, _max_contexts: 2,
+  },
+  _policy: ({ _context, _tool_id }) =&gt;
+    _context._actor_id === &#x27;fixture&#x27; &amp;&amp; _tool_id === &#x27;demo.greet&#x27;
+      ? { _allow: true, _policy_revision: &#x27;fixture-1&#x27;, _authorized_scope: _context }
+      : { _allow: false },
+});
+
+try {
+  const context = (actor: string) =&gt; registry.bindContext({
+    _instance_id: &#x27;demo&#x27;, _application_scope: { _env: &#x27;test&#x27;, _app_id: &#x27;demo&#x27; },
+    _actor_id: actor, _conversation_id: &#x27;demo&#x27;, _delivery_id: &#x27;turn-1&#x27;,
+  });
+  const allowed = context(&#x27;fixture&#x27;);
+  const denied = context(&#x27;other&#x27;);
+  const isCode = (code: string) =&gt; (e: unknown) =&gt;
+    e instanceof ReadToolError &amp;&amp; e._code === code;
+
+  assert.equal((await registry.project(allowed)).length, 1);
+  const result = await registry.invoke({
+    _id: &#x27;valid&#x27;, _name: &#x27;demo.greet&#x27;, _arguments: { name: &#x27;Ada&#x27; },
+  }, allowed);
+  console.log(result.greeting);
+  await assert.rejects(registry.invoke({
+    _id: &#x27;bad&#x27;, _name: &#x27;demo.greet&#x27;, _arguments: { name: &#x27;&#x27; },
+  }, allowed), isCode(&#x27;E_ADK_TOOL_ARGUMENTS&#x27;));
+  console.log(&#x27;Invalid: E_ADK_TOOL_ARGUMENTS&#x27;);
+  assert.equal((await registry.project(denied)).length, 0);
+  await assert.rejects(registry.invoke({
+    _id: &#x27;denied&#x27;, _name: &#x27;demo.greet&#x27;, _arguments: { name: &#x27;Ada&#x27; },
+  }, denied), isCode(&#x27;E_ADK_TOOL_DENIED&#x27;));
+  console.log(&#x27;Denied: E_ADK_TOOL_DENIED&#x27;);
+  assert.equal(calls, 1);
+  console.log(&#x27;Handler calls: 1&#x27;);
+} finally {
+  registry.close();
+}</code></pre></details><details><summary>View tsconfig.json</summary><pre class="command-block" dir="ltr"><code>{
+  &quot;compilerOptions&quot;: {
+    &quot;target&quot;: &quot;ES2022&quot;,
+    &quot;module&quot;: &quot;NodeNext&quot;,
+    &quot;outDir&quot;: &quot;dist&quot;,
+    &quot;strict&quot;: true,
+    &quot;skipLibCheck&quot;: true,
+    &quot;types&quot;: [&quot;node&quot;]
+  },
+  &quot;include&quot;: [&quot;read-tool.ts&quot;]
+}</code></pre></details><pre class="command-block" dir="ltr"><code>npx --no-install tsc --noEmit
+npx --no-install tsc
+node dist/read-tool.js</code></pre><pre class="command-block" dir="ltr"><code>Hello, Ada!
+Invalid: E_ADK_TOOL_ARGUMENTS
+Denied: E_ADK_TOOL_DENIED
+Handler calls: 1</code></pre><p><a href="../trust/">What the tool boundary does and does not protect</a> · <a href="../troubleshooting/">Inspect failures</a></p></section><section class="section" id="provider"><div class="section-header"><h2>Optional: use a real model</h2></div><p><code>createAgent</code> in this guide accepts a mock configuration. Use the separate <code>createRouterAgent</code> / <code>routerTextModel</code> exports in <a href="https://www.npmjs.com/package/@xpell/agent/v/2.2.0"><code>@xpell/agent@2.2.0</code></a> only when you have an authorized Router and a correctly initialized durable conversation host. Install <code>@xpell/xai-providers@2.2.0</code> for that path. Select the actual endpoint origin, model, timeout, <code>_error_policy: "fail-closed"</code> and explicit <code>_allow_requests: true</code>. The host chooses the environment variable name via <code>_credential: { _env: ... }</code>; this API does not mandate a universal name or load a <code>.env</code> file for you. Keep credentials in the host, not Git or frontend code.</p><p>Provider dispatch is optional and was not exercised here. A real call may have cost, latency and variable output. Do not add a provider to troubleshoot the deterministic sample.</p></section>
+  </main>
+  <footer class="site-footer"><strong>Xpell</strong><div class="site-footer-links"><a href="../../agents/">For AI Coding Agents</a><a href="../../examples/">Examples</a><a href="https://github.com/xpell-ai">GitHub</a><a href="https://aimeverse.com">Aime Technologies</a></div></footer>
+</div>
+</body>
+</html>

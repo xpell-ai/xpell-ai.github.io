@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>API &amp; Troubleshooting | Xpell</title>
+  <meta name="description" content="Understand Xpell 2.2.0 mock turns, read-tool errors, action proposal results and predictable local troubleshooting.">
+  <link rel="canonical" href="https://xpell.ai/build/troubleshooting/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="API &amp; Troubleshooting | Xpell">
+  <meta property="og:description" content="Understand Xpell 2.2.0 mock turns, read-tool errors, action proposal results and predictable local troubleshooting.">
+  <meta property="og:url" content="https://xpell.ai/build/troubleshooting/">
+  <meta property="og:image" content="https://avatars.githubusercontent.com/u/245213194?s=200&amp;v=4">
+  <link rel="describedby" href="../../llms.txt">
+  <script src="../../assets/js/theme.js"></script>
+  <link rel="stylesheet" href="../../assets/css/home.css">
+  <link rel="stylesheet" href="../../assets/css/theme.css">
+</head>
+<body>
+<div class="launch-shell developer-guide">
+  <header class="site-nav">
+    <a class="site-brand" href="../../"><span class="site-brand-mark"><img src="https://avatars.githubusercontent.com/u/245213194?s=200&amp;v=4" alt=""></span><span class="site-brand-copy"><strong>Xpell</strong><span>Developer docs</span></span></a>
+    <nav class="site-nav-links" aria-label="Primary navigation">
+      <a href="../../getting-started/">Getting Started</a>
+      <a href="../../packages/">Packages</a>
+      <a href="../../build/">Composition</a>
+      <a href="../../releases/">Releases</a>
+        <label class="site-theme" hidden>
+          <span>Theme</span>
+          <select data-theme-select>
+            <option value="system">System</option>
+            <option value="light">Light</option>
+            <option value="dark">Dark</option>
+          </select>
+        </label>
+    </nav>
+  </header>
+  <main id="main">
+    <section class="hero getting-started-hero"><div class="hero-wrap">
+      <p class="runtime-kicker">Xpell SDK · 2.2.0</p>
+      <h1>API &amp; Troubleshooting</h1><p>Understand Xpell 2.2.0 mock turns, read-tool errors, action proposal results and predictable local troubleshooting.</p>
+    </div></section>
+    <section class="section"><div class="section-header"><h2>Start with the observed output</h2></div><ul>
+ <li><strong>Cannot resolve a package:</strong> check <code>node --version</code>, <code>npm --version</code>, <code>npm ls @xpell/agent @xpell/node</code> and the lockfile. Import ADK from <code>@xpell/agent/adk</code>, not the package root. Use <code>.mjs</code> or an ESM package.</li>
+ <li><strong>Mock startup fails:</strong> use an operator-owned temporary parent and a fresh, not-yet-existing work folder. The demo needs a local listener; do not switch it to a public address. Always close the owned host.</li>
+ <li><strong>SQLite cannot load:</strong> the no-key turn and read tool do not require native SQLite. Durable Action and conversation profiles do. Install or build the supported native dependency in the isolated consumer, not in an active installation; use headers for the running Node ABI if no prebuild is available.</li>
+ <li><strong>Provider failure:</strong> do not diagnose it by changing the mock example. The Router adapter is a separate explicit configuration, and real model output is variable.</li>
+ </ul></section><section class="section"><div class="section-header"><h2>Read-tool contract</h2></div><p><code>registry.project(context)</code> lists only policy-projected definitions. <code>invoke</code> returns a JSON object on success or rejects with a <code>ReadToolError</code> carrying <code>_code</code>. Closed object schemas accept only explicitly declared, bounded string fields. Handle safe codes, not raw handler exceptions.</p>
+ <ul><li><code>E_ADK_TOOL_ARGUMENTS</code>: fix the input shape; do not repeat unchanged.</li><li><code>E_ADK_TOOL_DENIED</code>: do not retry with another identity; resolve host permissions.</li><li><code>E_ADK_TOOL_TIMEOUT</code> and <code>E_ADK_TOOL_BUSY</code>: stop or inspect local work; an abort is cooperative, not a guarantee of interruption.</li></ul>
+ <p>The <a href="../agent/#read-tool">typed fixture</a> demonstrates a successful result, an invalid-input error and a denied result with no extra handler calls.</p></section><section class="section"><div class="section-header"><h2>Proposal and recovery contract</h2></div><p>Durable Action <code>prepare</code> returns proposal metadata, not an execution result. Confirm or cancel uses the same proposal ID/binding and a trusted host context. <code>get</code> gives an authorized state/outcome view. If the outcome is uncertain, reconcile against committed evidence; inspection does not execute an action and reconciliation does not retry a write.</p>
+ <p>The live provider path, restart recovery and remote channels are not validated by these short examples. For the local tests and host responsibilities see <a href="../trust/">Security &amp; Trust</a>.</p></section>
+  </main>
+  <footer class="site-footer"><strong>Xpell</strong><div class="site-footer-links"><a href="../../agents/">For AI Coding Agents</a><a href="../../examples/">Examples</a><a href="https://github.com/xpell-ai">GitHub</a><a href="https://aimeverse.com">Aime Technologies</a></div></footer>
+</div>
+</body>
+</html>

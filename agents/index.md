@@ -1,53 +1,29 @@
-# Quickstart for coding assistants
+# For AI Coding Agents: Xpell 2.2.0
 
-This guide is for developers and coding assistants such as Codex or ChatGPT. It uses the released Xpell SDK 2.1.0 from the public npm registry, not the historical Codex skill or Visual Xpell preview. [Xpell 2.2.0](https://xpell.ai/releases/2.2.0/) is the current stable SDK. Keep the 2.1.0 pins below when reproducing this verified quickstart.
+The open runtime for apps, agents, and connected systems. Use the public npm SDK release 2.2.0 and exact version pins. The no-key agent demo uses Node 22 or 24; validated on Node 24.24.0 and npm 11.21.3.
 
-## Find the right repository
+## Run the first agent
 
-| What to build | Published package | Where to look |
-| --- | --- | --- |
-| Runtime state, events, and objects | `@xpell/core@2.1.0` | [Xpell Core source](https://github.com/xpell-ai/xpell-core) |
-| Browser views and interfaces | `@xpell/ui@2.1.0` | [XUI source](https://github.com/xpell-ai/xpell-ui) |
-| Node.js services and transport | `@xpell/node@2.1.0` | [XNode source](https://github.com/xpell-ai/xnode) |
-| Tool-using agents | `@xpell/agent@2.1.0` | [Versioned npm package](https://www.npmjs.com/package/@xpell/agent/v/2.1.0) · [XAgent source](https://github.com/xpell-ai/xagent) |
+Follow [Build an AI Agent](https://xpell.ai/build/agent/), use the files verbatim and expect `Hello from XAgent`. The test uses a temporary loopback listener and does not require a provider key, private repository, starter, editor or separately installed database. The typed read-tool sample independently proves valid input, invalid-input rejection and policy denial; it does not imply the mock model invokes a tool.
 
-Start an application in your own Git repository and install published packages from npm. Clone a component repository only if you want to inspect or contribute to its source. For exact API names, use the installed version's exports and types; a GitHub default branch can be ahead of npm.
+## Sources and contracts
 
-## Create and verify a minimal project
+- [Build an AI Agent](https://xpell.ai/build/agent/): Empty npm project; deterministic 2.2.0 agent, host-controlled read tool, valid and denied cases.
+- [Getting Started](https://xpell.ai/getting-started/): Pick the agent, Core app, connected service or Visual Xpell developer preview.
+- [Package catalog](https://xpell.ai/packages/): All 12 exact SDK packages, roles, engines, examples and public sources.
+- [Versioned package manifest inventory](https://xpell.ai/packages/2.2.0.json): Imports, exports, license and dependency ranges for the exact release.
+- [Xpell 2.2.0 release notes](https://xpell.ai/releases/2.2.0/): Stable npm release; separate from the release candidate and editor preview.
+- [Composition Guide](https://xpell.ai/build/): Start small and add interfaces, channels, storage and transport only when necessary.
+- [API & Troubleshooting](https://xpell.ai/build/troubleshooting/): Actual result/error contracts and the scope of the local fixtures.
+- [Security & Trust](https://xpell.ai/build/trust/): Host authorization, durable proposals, and limits of the in-process controls.
+- [Examples](https://xpell.ai/examples/): Existing Xpell browser demos and source entry points.
 
-Prerequisites: Git, npm, and Node.js. The example below was tested on Node.js 22.23.1. In an existing repo, use the project's own package manager and conventions; these commands are for a new directory.
+## Public skills
 
-```sh
-mkdir xpell-first-app
-cd xpell-first-app
-git init
-printf 'node_modules/\n' > .gitignore
-npm init -y
-npm install --save-exact @xpell/core@2.1.0
+Review the [pinned Skills list](https://xpell.ai/build/#skills). Use the 2.2.0 npm exports for signatures; skill instructions can target a separate checkout.
 
-cat > first-app.mjs <<'APP'
-import { XData } from '@xpell/core';
+## Fresh-context review prompt
 
-XData.set('orders', 1);
-XData.set('orders', XData.get('orders') + 1);
-console.log('Orders:', XData.get('orders'));
-APP
+> Using only the public documentation at https://xpell.ai and its linked public resources, build a minimal working AI agent using Xpell 2.2.0. Start from an empty npm project. Run the no-key mock turn and typed read-tool fixture; report commands, versions, observed output and any missing instructions. Do not use private code, paid providers, deploy or publish.
 
-node first-app.mjs
-```
-
-Expected output: `Orders: 2`. This is in-memory runtime state. No AI credentials, server, or editor are required. Keep the npm lockfile with the app; keep dependencies out of Git.
-
-## Give your coding assistant a concrete task
-
-> In a new local Git project, follow the [Xpell quickstart for coding assistants](https://xpell.ai/agents/index.md) and build the runnable XData example with `@xpell/core@2.1.0`. Run it and report the observed output and package version. Then explain which Xpell package you would add for my next requirement, using the release notes and versioned API. Do not push or deploy without my approval.
-
-For an existing project, have the assistant read that repository's guidance (including `AGENTS.md` if present), inspect its dependencies, and make the smallest change that meets the task.
-
-## Go further
-
-- [Run your first XAgent](https://xpell.ai/agents/hello-xagent/): Start an XAgent with the released ADK and run one local mock turn. The XData example above does not start an agent.
-
-- [SDK quickstart](https://xpell.ai/getting-started/#install-sdk)
-- [Xpell 2.1.0 release and full package list](https://xpell.ai/releases/2.1.0/)
-- [Architecture and released vs. illustrative examples](https://xpell.ai/architecture/)
+This prompt is suitable for Codex, Claude Code and Gemini CLI when separately authorized. Do not assume any of those clients or a public indexing service has consumed this site.

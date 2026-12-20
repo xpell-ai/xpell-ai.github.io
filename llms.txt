@@ -1,23 +1,24 @@
 # Xpell
 
-> The open runtime for apps, agents, and connected systems. The current stable SDK is Xpell 2.2.0 on npm. The existing verified quickstarts use exact 2.1.0 pins.
+> The open runtime for apps, agents, and connected systems. Use the public npm SDK release 2.2.0 and exact version pins. The no-key agent demo uses Node 22 or 24; validated on Node 24.24.0 and npm 11.21.3.
 
-For a new project, start with the Markdown guide below. It maps npm packages to public source repositories and includes a minimal project and its expected output. The Visual Xpell walkthrough and earlier Codex skill are previews, not requirements for the released SDK.
+## Canonical development paths
 
-## Start building
+- [Build an AI Agent](https://xpell.ai/build/agent/): Empty npm project; deterministic 2.2.0 agent, host-controlled read tool, valid and denied cases.
+- [Getting Started](https://xpell.ai/getting-started/): Pick the agent, Core app, connected service or Visual Xpell developer preview.
+- [Package catalog](https://xpell.ai/packages/): All 12 exact SDK packages, roles, engines, examples and public sources.
+- [Versioned package manifest inventory](https://xpell.ai/packages/2.2.0.json): Imports, exports, license and dependency ranges for the exact release.
+- [Xpell 2.2.0 release notes](https://xpell.ai/releases/2.2.0/): Stable npm release; separate from the release candidate and editor preview.
+- [Composition Guide](https://xpell.ai/build/): Start small and add interfaces, channels, storage and transport only when necessary.
+- [API & Troubleshooting](https://xpell.ai/build/troubleshooting/): Actual result/error contracts and the scope of the local fixtures.
+- [Security & Trust](https://xpell.ai/build/trust/): Host authorization, durable proposals, and limits of the in-process controls.
+- [Examples](https://xpell.ai/examples/): Existing Xpell browser demos and source entry points.
+- [For AI Coding Agents (Markdown)](https://xpell.ai/agents/index.md): Plain-text companion and reusable review prompt.
 
-- [Quickstart for coding assistants](https://xpell.ai/agents/index.md): Create a Git project with the pinned SDK and verify it without API keys.
-- [Run your first XAgent](https://xpell.ai/agents/hello-xagent/): Run one local mock turn with the published XAgent ADK. No API key.
-- [SDK quickstart](https://xpell.ai/getting-started/#install-sdk): Run the first Xpell app in Node.js.
-- [Xpell 2.2.0 release notes](https://xpell.ai/releases/2.2.0/): Current stable packages, changes, and upgrade notes.
-- [Release archive](https://xpell.ai/releases/): Stable releases, the 2.2.0 release candidate, and the original Alpha announcement.
-- [Xpell 2.1.0 release notes](https://xpell.ai/releases/2.1.0/): Historical release matching the pinned quickstarts.
-- [Architecture](https://xpell.ai/architecture/): Runtime building blocks, system compositions, and what is still illustrative.
+## Public skills
 
-## Source on GitHub
+- [Pinned Skills and compatibility notes](https://xpell.ai/build/#skills): Optional reference directories and dependencies, not a runtime requirement.
 
-- [Xpell Core](https://github.com/xpell-ai/xpell-core): Runtime data, events, modules, and objects.
-- [XUI](https://github.com/xpell-ai/xpell-ui): Browser runtime and views.
-- [XNode](https://github.com/xpell-ai/xnode): Node.js server runtime and Wormholes transport.
-- [XAgent](https://github.com/xpell-ai/xagent): Agent runtime and development kit.
-- [Xpell on GitHub](https://github.com/xpell-ai): Public repositories. Import names must match the installed package version, not necessarily the moving main branch.
+## Limits
+
+The Foundation mock does not use a live model or run tools by itself. The opt-in tool registry is host-controlled, not process isolation or authentication. Visual Xpell / Vibe Studio is a separate developer preview. The 2.1.0 hello example remains available at its original URL.

@@ -1,0 +1,571 @@
+{
+  "sdkVersion": "2.2.0",
+  "packages": [
+    {
+      "name": "@xpell/core",
+      "version": "2.2.0",
+      "license": "MIT",
+      "repository": "https://github.com/xpell-ai/xpell-core",
+      "nodeEngine": null,
+      "dependencies": [],
+      "entrypoint": "@xpell/core",
+      "exampleExport": "XData",
+      "exports": {
+        ".": {
+          "types": "./dist/index.d.ts",
+          "import": "./dist/xpell-core.es.js",
+          "require": "./dist/xpell-core.cjs"
+        },
+        "./package.json": "./package.json"
+      },
+      "main": "./dist/xpell-core.cjs",
+      "types": "./dist/index.d.ts"
+    },
+    {
+      "name": "@xpell/node-core",
+      "version": "2.2.0",
+      "license": "MIT",
+      "repository": "https://github.com/xpell-ai/xnode-core",
+      "nodeEngine": ">=22.0.0",
+      "dependencies": [
+        {
+          "name": "@xpell/core",
+          "range": "2.2.0",
+          "kind": "dependencies",
+          "optional": false
+        }
+      ],
+      "entrypoint": "@xpell/node-core",
+      "exampleExport": "XSettings",
+      "exports": {
+        ".": {
+          "types": "./dist/index.d.ts",
+          "import": "./dist/index.js"
+        }
+      },
+      "main": "./dist/index.js",
+      "types": "./dist/index.d.ts"
+    },
+    {
+      "name": "@xpell/node",
+      "version": "2.2.0",
+      "license": "MIT",
+      "repository": "https://github.com/xpell-ai/xnode",
+      "nodeEngine": ">=22.0.0",
+      "dependencies": [
+        {
+          "name": "pg",
+          "range": "8.23.1",
+          "kind": "dependencies",
+          "optional": false
+        },
+        {
+          "name": "ws",
+          "range": "^8.21.0",
+          "kind": "dependencies",
+          "optional": false
+        },
+        {
+          "name": "cors",
+          "range": "^2.8.6",
+          "kind": "dependencies",
+          "optional": false
+        },
+        {
+          "name": "fflate",
+          "range": "^0.8.3",
+          "kind": "dependencies",
+          "optional": false
+        },
+        {
+          "name": "express",
+          "range": "^5.2.1",
+          "kind": "dependencies",
+          "optional": false
+        },
+        {
+          "name": "bcryptjs",
+          "range": "^3.0.3",
+          "kind": "dependencies",
+          "optional": false
+        },
+        {
+          "name": "mongoose",
+          "range": "^9.7.0",
+          "kind": "dependencies",
+          "optional": false
+        },
+        {
+          "name": "@types/pg",
+          "range": "8.23.1",
+          "kind": "dependencies",
+          "optional": false
+        },
+        {
+          "name": "@xpell/mcp",
+          "range": "2.2.0",
+          "kind": "dependencies",
+          "optional": false
+        },
+        {
+          "name": "node-fetch",
+          "range": "3.3.2",
+          "kind": "dependencies",
+          "optional": false
+        },
+        {
+          "name": "@xpell/core",
+          "range": "2.2.0",
+          "kind": "dependencies",
+          "optional": false
+        },
+        {
+          "name": "@xpell/vibe",
+          "range": "2.2.0",
+          "kind": "dependencies",
+          "optional": false
+        },
+        {
+          "name": "better-sqlite3",
+          "range": "^12.10.1",
+          "kind": "dependencies",
+          "optional": false
+        },
+        {
+          "name": "express-sslify",
+          "range": "^1.2.0",
+          "kind": "dependencies",
+          "optional": false
+        },
+        {
+          "name": "@xpell/node-core",
+          "range": "2.2.0",
+          "kind": "dependencies",
+          "optional": false
+        },
+        {
+          "name": "@xpell/file-service",
+          "range": "2.2.0",
+          "kind": "dependencies",
+          "optional": false
+        }
+      ],
+      "entrypoint": "@xpell/node",
+      "exampleExport": "XWebServer",
+      "exports": null,
+      "main": "./dist/index.js",
+      "types": "./dist/index.d.ts"
+    },
+    {
+      "name": "@xpell/ui",
+      "version": "2.2.0",
+      "license": "MIT",
+      "repository": "https://github.com/xpell-ai/xpell-ui",
+      "nodeEngine": null,
+      "dependencies": [
+        {
+          "name": "@xpell/file-service",
+          "range": "2.2.0",
+          "kind": "dependencies",
+          "optional": false
+        },
+        {
+          "name": "@xpell/core",
+          "range": "2.2.0",
+          "kind": "peerDependencies",
+          "optional": false
+        },
+        {
+          "name": "animate.css",
+          "range": "^4.1.1",
+          "kind": "peerDependencies",
+          "optional": false
+        }
+      ],
+      "entrypoint": "@xpell/ui",
+      "exampleExport": "XUI",
+      "exports": {
+        ".": {
+          "types": "./dist/types/index.d.ts",
+          "import": "./dist/xpell-ui.es.js",
+          "require": "./dist/xpell-ui.cjs"
+        },
+        "./xui.css": "./dist/ui.css",
+        "./package.json": "./package.json",
+        "./system-xapps/manifest.json": "./system-xapps/manifest.json"
+      },
+      "main": "./dist/xpell-ui.cjs",
+      "types": "./dist/types/index.d.ts"
+    },
+    {
+      "name": "@xpell/3d",
+      "version": "2.2.0",
+      "license": "MIT",
+      "repository": "https://github.com/xpell-ai/xpell-3d",
+      "nodeEngine": null,
+      "dependencies": [
+        {
+          "name": "three",
+          "range": "^0.182.0",
+          "kind": "peerDependencies",
+          "optional": false
+        },
+        {
+          "name": "@xpell/ui",
+          "range": "2.2.0",
+          "kind": "peerDependencies",
+          "optional": false
+        },
+        {
+          "name": "cannon-es",
+          "range": "^0.20.0",
+          "kind": "peerDependencies",
+          "optional": false
+        },
+        {
+          "name": "@xpell/core",
+          "range": "2.2.0",
+          "kind": "peerDependencies",
+          "optional": false
+        },
+        {
+          "name": "three-to-cannon",
+          "range": "^5.0.2",
+          "kind": "peerDependencies",
+          "optional": false
+        }
+      ],
+      "entrypoint": "@xpell/3d",
+      "exampleExport": "X3D",
+      "exports": {
+        ".": {
+          "types": "./dist/index.d.ts",
+          "import": "./dist/index.js",
+          "default": "./dist/index.js",
+          "require": "./dist/index.cjs"
+        },
+        "./package.json": "./package.json"
+      },
+      "main": "./dist/index.js",
+      "types": "./dist/index.d.ts"
+    },
+    {
+      "name": "@xpell/xdashboard",
+      "version": "2.2.0",
+      "license": "MIT",
+      "repository": "https://github.com/xpell-ai/XDashboard-Components",
+      "nodeEngine": null,
+      "dependencies": [
+        {
+          "name": "@xpell/ui",
+          "range": "2.2.0",
+          "kind": "dependencies",
+          "optional": false
+        },
+        {
+          "name": "@xpell/core",
+          "range": "2.2.0",
+          "kind": "peerDependencies",
+          "optional": false
+        }
+      ],
+      "entrypoint": "@xpell/xdashboard",
+      "exampleExport": "XDashPack",
+      "exports": {
+        ".": {
+          "types": "./dist/types/index.d.ts",
+          "import": "./dist/index.js",
+          "require": "./dist/index.cjs"
+        },
+        "./skills": {
+          "types": "./dist/types/skills.d.ts",
+          "import": "./dist/skills.js",
+          "require": "./dist/skills.cjs"
+        },
+        "./package.json": "./package.json",
+        "./xdashboard.css": "./dist/xdashboard.css"
+      },
+      "main": "./dist/index.cjs",
+      "types": "./dist/types/index.d.ts"
+    },
+    {
+      "name": "@xpell/file-service",
+      "version": "2.2.0",
+      "license": "MIT",
+      "repository": "https://github.com/xpell-ai/x-file-service",
+      "nodeEngine": ">=22.0.0",
+      "dependencies": [
+        {
+          "name": "express",
+          "range": "^5.2.1",
+          "kind": "dependencies",
+          "optional": false
+        },
+        {
+          "name": "@xpell/core",
+          "range": "2.2.0",
+          "kind": "dependencies",
+          "optional": false
+        }
+      ],
+      "entrypoint": "@xpell/file-service/shared",
+      "exampleExport": "FILE_SERVICE_MODULE_ID",
+      "exports": {
+        ".": {
+          "types": "./dist/index.d.ts",
+          "import": "./dist/index.js"
+        },
+        "./client": {
+          "types": "./dist/client/index.d.ts",
+          "import": "./dist/client/index.js"
+        },
+        "./server": {
+          "types": "./dist/server/index.d.ts",
+          "import": "./dist/server/index.js"
+        },
+        "./shared": {
+          "types": "./dist/shared/index.d.ts",
+          "import": "./dist/shared/index.js"
+        },
+        "./package.json": "./package.json"
+      },
+      "main": "./dist/index.js",
+      "types": "./dist/index.d.ts"
+    },
+    {
+      "name": "@xpell/agent",
+      "version": "2.2.0",
+      "license": "MIT",
+      "repository": "https://github.com/xpell-ai/xagent",
+      "nodeEngine": ">=22.0.0",
+      "dependencies": [
+        {
+          "name": "@xpell/node",
+          "range": "2.2.0",
+          "kind": "peerDependencies",
+          "optional": false
+        },
+        {
+          "name": "@xpell/xai-providers",
+          "range": "2.2.0",
+          "kind": "peerDependencies",
+          "optional": true
+        }
+      ],
+      "entrypoint": "@xpell/agent/adk",
+      "exampleExport": "createAgent",
+      "exports": {
+        ".": {
+          "types": "./dist/index.d.ts",
+          "import": "./dist/index.js"
+        },
+        "./adk": {
+          "types": "./dist/adk.d.ts",
+          "import": "./dist/adk.js"
+        },
+        "./adk/host": {
+          "types": "./dist/adk/host.d.ts",
+          "import": "./dist/adk/host.js"
+        },
+        "./adk/tools": {
+          "types": "./dist/adk/tools.d.ts",
+          "import": "./dist/adk/tools.js"
+        },
+        "./adk/actions": {
+          "types": "./dist/adk/actions.d.ts",
+          "import": "./dist/adk/actions.js"
+        },
+        "./adk/plugins": {
+          "types": "./dist/adk/plugins.d.ts",
+          "import": "./dist/adk/plugins.js"
+        },
+        "./package.json": "./package.json",
+        "./adk/tool-loop": {
+          "types": "./dist/adk/tool-loop.d.ts",
+          "import": "./dist/adk/tool-loop.js"
+        }
+      },
+      "main": "./dist/index.js",
+      "types": "./dist/index.d.ts"
+    },
+    {
+      "name": "@xpell/agent-channels",
+      "version": "2.2.0",
+      "license": "MIT",
+      "repository": "https://github.com/xpell-ai/xagent-channels",
+      "nodeEngine": ">=22.0.0",
+      "dependencies": [
+        {
+          "name": "@xpell/node",
+          "range": "2.2.0",
+          "kind": "peerDependencies",
+          "optional": false
+        },
+        {
+          "name": "@xpell/agent",
+          "range": "2.2.0",
+          "kind": "peerDependencies",
+          "optional": false
+        }
+      ],
+      "entrypoint": "@xpell/agent-channels/telegram",
+      "exampleExport": "TelegramChannel",
+      "exports": {
+        ".": {
+          "types": "./dist/index.d.ts",
+          "import": "./dist/index.js"
+        },
+        "./telegram": {
+          "types": "./dist/telegram/index.d.ts",
+          "import": "./dist/telegram/index.js"
+        },
+        "./whatsapp": {
+          "types": "./dist/whatsapp/index.d.ts",
+          "import": "./dist/whatsapp/index.js"
+        },
+        "./package.json": "./package.json"
+      },
+      "main": "./dist/index.js",
+      "types": "./dist/index.d.ts"
+    },
+    {
+      "name": "@xpell/mcp",
+      "version": "2.2.0",
+      "license": "MIT",
+      "repository": "https://github.com/xpell-ai/xmcp",
+      "nodeEngine": ">=22.0.0",
+      "dependencies": [
+        {
+          "name": "zod",
+          "range": "4.4.3",
+          "kind": "dependencies",
+          "optional": false
+        },
+        {
+          "name": "@xpell/core",
+          "range": "2.2.0",
+          "kind": "dependencies",
+          "optional": false
+        },
+        {
+          "name": "@xpell/node-core",
+          "range": "2.2.0",
+          "kind": "dependencies",
+          "optional": false
+        },
+        {
+          "name": "@modelcontextprotocol/node",
+          "range": "2.0.0",
+          "kind": "dependencies",
+          "optional": false
+        },
+        {
+          "name": "@modelcontextprotocol/server",
+          "range": "2.0.0",
+          "kind": "dependencies",
+          "optional": false
+        }
+      ],
+      "entrypoint": "@xpell/mcp",
+      "exampleExport": "MCPToolRegistry",
+      "exports": {
+        ".": {
+          "types": "./dist/index.d.ts",
+          "import": "./dist/index.js"
+        },
+        "./package.json": "./package.json"
+      },
+      "main": "./dist/index.js",
+      "types": "./dist/index.d.ts"
+    },
+    {
+      "name": "@xpell/vibe",
+      "version": "2.2.0",
+      "license": "MIT",
+      "repository": "https://github.com/xpell-ai/xvibe",
+      "nodeEngine": ">=22.0.0",
+      "dependencies": [
+        {
+          "name": "@xpell/node-core",
+          "range": "2.2.0",
+          "kind": "dependencies",
+          "optional": false
+        },
+        {
+          "name": "@xpell/core",
+          "range": "2.2.0",
+          "kind": "peerDependencies",
+          "optional": false
+        }
+      ],
+      "entrypoint": "@xpell/vibe",
+      "exampleExport": "XVibeModule",
+      "exports": {
+        ".": {
+          "types": "./dist/index.d.ts",
+          "import": "./dist/index.js"
+        },
+        "./XVIBE": {
+          "types": "./dist/XVIBE/index.d.ts",
+          "import": "./dist/XVIBE/index.js"
+        },
+        "./XVIBE/*": {
+          "types": "./dist/XVIBE/*.d.ts",
+          "import": "./dist/XVIBE/*.js"
+        },
+        "./XVIBE/*.js": {
+          "types": "./dist/XVIBE/*.d.ts",
+          "import": "./dist/XVIBE/*.js"
+        },
+        "./package.json": "./package.json"
+      },
+      "main": "./dist/index.js",
+      "types": "./dist/index.d.ts"
+    },
+    {
+      "name": "@xpell/xai-providers",
+      "version": "2.2.0",
+      "license": "MIT",
+      "repository": "https://github.com/xpell-ai/xai-proivders",
+      "nodeEngine": null,
+      "dependencies": [
+        {
+          "name": "@xpell/node",
+          "range": "2.2.0",
+          "kind": "dependencies",
+          "optional": false
+        }
+      ],
+      "entrypoint": "@xpell/xai-providers/mock",
+      "exampleExport": "MockProvider",
+      "exports": {
+        ".": {
+          "types": "./dist/index.d.ts",
+          "import": "./dist/index.js"
+        },
+        "./aime": {
+          "types": "./dist/aime/index.d.ts",
+          "import": "./dist/aime/index.js"
+        },
+        "./mock": {
+          "types": "./dist/mock/index.d.ts",
+          "import": "./dist/mock/index.js"
+        },
+        "./azure": {
+          "types": "./dist/azure/index.d.ts",
+          "import": "./dist/azure/index.js"
+        },
+        "./gemini": {
+          "types": "./dist/gemini/index.d.ts",
+          "import": "./dist/gemini/index.js"
+        },
+        "./openai": {
+          "types": "./dist/openai/index.d.ts",
+          "import": "./dist/openai/index.js"
+        }
+      },
+      "main": "./dist/index.js",
+      "types": "./dist/index.d.ts"
+    }
+  ]
+}

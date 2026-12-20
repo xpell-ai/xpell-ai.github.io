@@ -10,7 +10,9 @@
   <meta property="og:title" content="Xpell Architecture | Building Blocks and Systems">
   <meta property="og:description" content="Learn the building blocks, see three system compositions, and find a place to contribute.">
   <meta property="og:url" content="https://xpell.ai/architecture/">
+  <script src="../assets/js/theme.js"></script>
   <link rel="stylesheet" href="../assets/css/home.css">
+  <link rel="stylesheet" href="../assets/css/theme.css">
 </head>
 <body>
   <div class="launch-shell architecture-page">
@@ -25,6 +27,14 @@
         <a href="#agent-team">Agent team</a>
         <a href="#contributing">Contribute</a>
         <a class="nav-cta" href="../getting-started/">Start building</a>
+        <label class="site-theme" hidden>
+          <span>Theme</span>
+          <select data-theme-select>
+            <option value="system">System</option>
+            <option value="light">Light</option>
+            <option value="dark">Dark</option>
+          </select>
+        </label>
       </nav>
     </header>
     <main>
@@ -95,8 +105,8 @@
             <title id="xnet-art-title">Message and processing receipt over XNet</title>
             <desc id="xnet-art-desc">On the upper path, the sending XAgent's message goes through the XNet mailbox to a receiving XAgent. The lower path represents the processing receipt. This is an illustration, not a live connection.</desc>
             <defs>
-              <marker id="xnet-send-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#6aa9ff"/></marker>
-              <marker id="xnet-receipt-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#65d49b"/></marker>
+              <marker id="xnet-send-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0 8 4 0 8Z" fill="var(--accent)"/></marker>
+              <marker id="xnet-receipt-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0 8 4 0 8Z" fill="var(--accent2)"/></marker>
             </defs>
             <g class="xnet-routes">
               <g class="xnet-route-message" marker-end="url(#xnet-send-arrow)"><path d="M126 81H204"/><path d="M361 81H439"/></g>
