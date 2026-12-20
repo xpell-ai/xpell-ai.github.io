@@ -26,30 +26,26 @@
 
 <body>
   <div class="launch-shell getting-started-page">
-    <header class="site-nav">
-      <div class="site-brand">
-        <div class="site-brand-mark">
-          <img src="https://avatars.githubusercontent.com/u/245213194?s=200&amp;v=4" alt="Xpell.ai logo" />
-        </div>
-        <div class="site-brand-copy">
-          <strong>Xpell</strong>
-          <span>SDK Quickstart</span>
-        </div>
-      </div>
-      <nav class="site-nav-links">
-        <a href="../">Xpell</a>
-        <a href="../releases/">Releases</a>
+    <header class="global-header">
+      <a href="../" class="global-brand" aria-label="Xpell home">
+        <img src="https://avatars.githubusercontent.com/u/245213194?s=200&amp;v=4" width="40" height="40" alt="">
+        <span><strong>Xpell</strong><small>The open runtime</small></span>
+      </a>
+      <label class="site-theme" hidden>
+        <span>Theme</span>
+        <select data-theme-select>
+          <option value="system">System</option>
+          <option value="light">Light</option>
+          <option value="dark">Dark</option>
+        </select>
+      </label>
+      <nav class="global-primary-nav" aria-label="Primary navigation">
+        <a href="../getting-started/" aria-current="page">Getting Started</a>
+        <a href="../packages/">Packages</a>
+        <a href="../agents/" class="global-nav-agent">AI Coding Agents</a>
+        <a href="../architecture/">Architecture</a>
         <a href="../examples/">Examples</a>
-        <a href="../#visual-xpell" data-analytics="example" data-item="visual-xpell-nav">Visual Xpell</a>
-        <a href="https://github.com/xpell-ai" target="_blank" rel="noreferrer" data-analytics="download" data-item="github">GitHub</a>
-        <label class="site-theme" hidden>
-          <span>Theme</span>
-          <select data-theme-select>
-            <option value="system">System</option>
-            <option value="light">Light</option>
-            <option value="dark">Dark</option>
-          </select>
-        </label>
+        <a href="../releases/">Releases</a>
       </nav>
     </header>
 
