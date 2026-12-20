@@ -37,11 +37,39 @@
       </section>
       <section class="section" id="whats-new">
         <div class="section-header"><h2>What changed since 2.1.0</h2></div>
-        <div class="feature-grid">
-          <article class="card"><h3>Paced server frames</h3><p>XNode now runs Core frame hooks at 1 FPS by default instead of running the previous unpaced Node loop. Hosts that rely on a different hook cadence can provide a scheduler when starting XNode. <a href="https://github.com/xpell-ai/xnode/pull/16">Server scheduler change</a>.</p></article>
-          <article class="card"><h3>PostgreSQL in XNode</h3><p>XNode adds PostgreSQL storage and native backup and restore support, qualified separately against PostgreSQL 17.12. Existing SQLite applications do not switch databases automatically. <a href="https://github.com/xpell-ai/xnode/pull/15">PostgreSQL change</a>.</p></article>
-          <article class="card"><h3>Stricter filename validation</h3><p>File Service rejects invalid filenames. Review filename inputs when upgrading applications that pass user-supplied names.</p></article>
-          <article class="card"><h3>Agent SDK included</h3><p>XAgent, Agent Channels, model providers, and MCP are part of the 2.2.0 package set. The public XAgent ADK and scoped MCP proposals were introduced in <a href="../2.1.0/">2.1.0</a>. Hosted services and the Visual Xpell editor are not part of this SDK release.</p></article>
+        <div class="feature-grid release-feature-grid">
+          <article class="card">
+            <h3>Paced server frames</h3>
+            <ul class="release-feature-points">
+              <li>Core frame hooks run at <strong>1 FPS</strong> by default, replacing the unpaced server loop.</li>
+              <li>Provide a custom scheduler at XNode startup if you need a different cadence.</li>
+              <li><a href="https://github.com/xpell-ai/xnode/pull/16">Server scheduler change</a></li>
+            </ul>
+          </article>
+          <article class="card">
+            <h3>PostgreSQL in XNode</h3>
+            <ul class="release-feature-points">
+              <li>PostgreSQL storage with native backup and restore.</li>
+              <li>Qualified separately against PostgreSQL 17.12.</li>
+              <li>Existing SQLite apps do not switch databases automatically.</li>
+              <li><a href="https://github.com/xpell-ai/xnode/pull/15">PostgreSQL change</a></li>
+            </ul>
+          </article>
+          <article class="card">
+            <h3>Stricter filename validation</h3>
+            <ul class="release-feature-points">
+              <li>File Service rejects invalid filenames.</li>
+              <li>Review user-supplied filenames when upgrading.</li>
+            </ul>
+          </article>
+          <article class="card">
+            <h3>Agent SDK included</h3>
+            <ul class="release-feature-points">
+              <li>XAgent, Agent Channels, model providers, and MCP are in the 2.2.0 package set.</li>
+              <li>The public XAgent ADK and scoped MCP proposals were introduced in <a href="../2.1.0/">2.1.0</a>.</li>
+              <li>Hosted services and the Visual Xpell editor are not part of this SDK release.</li>
+            </ul>
+          </article>
         </div>
       </section>
       <section class="section" id="packages">

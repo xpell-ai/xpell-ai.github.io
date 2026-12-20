@@ -1405,3 +1405,13 @@ figure.runtime-map { margin: 0; min-width: 0; }
 .capability-card a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
 .runtime-foundations dt { display: flex; gap: 11px; align-items: center; }
 .enhancement-card { margin-top: 20px; }
+
+.release-feature-grid .card { text-align: left; }
+.release-feature-points {
+  list-style: disc outside;
+  margin: 0;
+  padding-left: 1.25em;
+  color: var(--muted);
+  line-height: 1.55;
+}
+.release-feature-points li + li { margin-top: 0.45em; }
