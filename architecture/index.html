@@ -10,9 +10,9 @@
   <meta property="og:title" content="Xpell Architecture | Building Blocks and Systems">
   <meta property="og:description" content="Learn the building blocks, see three system compositions, and find a place to contribute.">
   <meta property="og:url" content="https://xpell.ai/architecture/">
-  <script src="../assets/js/theme.js"></script>
+  <script src="../assets/js/theme.js?v=2"></script>
   <link rel="stylesheet" href="../assets/css/home.css">
-  <link rel="stylesheet" href="../assets/css/theme.css">
+  <link rel="stylesheet" href="../assets/css/theme.css?v=2">
 </head>
 <body>
   <div class="launch-shell architecture-page">
@@ -21,14 +21,7 @@
         <img src="https://avatars.githubusercontent.com/u/245213194?s=200&amp;v=4" width="40" height="40" alt="">
         <span><strong>Xpell</strong><small>The open runtime</small></span>
       </a>
-      <label class="site-theme" hidden>
-        <span>Theme</span>
-        <select data-theme-select>
-          <option value="system">System</option>
-          <option value="light">Light</option>
-          <option value="dark">Dark</option>
-        </select>
-      </label>
+      <button class="site-theme" type="button" data-theme-toggle aria-label="Dark mode" aria-pressed="false" hidden></button>
       <nav class="global-primary-nav" aria-label="Primary navigation">
         <a href="../getting-started/">Getting Started</a>
         <a href="../packages/">Packages</a>
