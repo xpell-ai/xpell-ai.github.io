@@ -17,23 +17,26 @@
 </head>
 <body>
   <div class="launch-shell release-page">
-    <header class="site-nav">
-      <a class="site-brand" href="../">
-        <div class="site-brand-mark"><img src="https://avatars.githubusercontent.com/u/245213194?s=200&amp;v=4" alt=""></div>
-        <div class="site-brand-copy"><strong>Xpell</strong><span>Runtime &amp; SDK</span></div>
+    <header class="global-header">
+      <a href="../" class="global-brand" aria-label="Xpell home">
+        <img src="https://avatars.githubusercontent.com/u/245213194?s=200&amp;v=4" width="40" height="40" alt="">
+        <span><strong>Xpell</strong><small>The open runtime</small></span>
       </a>
-      <nav class="site-nav-links" aria-label="Primary navigation">
-        <a href="../">Overview</a>
-        <a href="./" aria-current="page">Releases</a>
-        <a class="nav-cta" href="../getting-started/">Quickstart</a>
-        <label class="site-theme" hidden>
-          <span>Theme</span>
-          <select data-theme-select>
-            <option value="system">System</option>
-            <option value="light">Light</option>
-            <option value="dark">Dark</option>
-          </select>
-        </label>
+      <label class="site-theme" hidden>
+        <span>Theme</span>
+        <select data-theme-select>
+          <option value="system">System</option>
+          <option value="light">Light</option>
+          <option value="dark">Dark</option>
+        </select>
+      </label>
+      <nav class="global-primary-nav" aria-label="Primary navigation">
+        <a href="../getting-started/">Getting Started</a>
+        <a href="../packages/">Packages</a>
+        <a href="../agents/" class="global-nav-agent">AI Coding Agents</a>
+        <a href="../architecture/">Architecture</a>
+        <a href="../examples/">Examples</a>
+        <a href="../releases/" aria-current="page">Releases</a>
       </nav>
     </header>
     <main>

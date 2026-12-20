@@ -21,31 +21,27 @@
 
 <body>
   <div class="page">
-    <header class="nav">
-      <div class="nav-left">
-        <div class="logo">
-          <img src="https://avatars.githubusercontent.com/u/245213194?s=200&v=4" alt="Xpell.ai logo" />
-        </div>
-        <div class="brand-text">
-          <strong>Xpell.ai</strong>
-          <span>Xpell 2 Alpha</span>
-        </div>
-      </div>
-      <nav class="nav-links">
-        <a href="../">Xpell</a>
-        <a href="../getting-started/">Docs</a>
+    <header class="global-header">
+      <a href="../" class="global-brand" aria-label="Xpell home">
+        <img src="https://avatars.githubusercontent.com/u/245213194?s=200&amp;v=4" width="40" height="40" alt="">
+        <span><strong>Xpell</strong><small>The open runtime</small></span>
+      </a>
+      <label class="site-theme" hidden>
+        <span>Theme</span>
+        <select data-theme-select>
+          <option value="system">System</option>
+          <option value="light">Light</option>
+          <option value="dark">Dark</option>
+        </select>
+      </label>
+      <nav class="global-primary-nav" aria-label="Primary navigation">
+        <a href="../getting-started/">Getting Started</a>
+        <a href="../packages/">Packages</a>
+        <a href="../agents/" class="global-nav-agent">AI Coding Agents</a>
+        <a href="../architecture/">Architecture</a>
         <a href="../examples/">Examples</a>
-        <a href="../#visual-xpell" data-analytics="example" data-item="visual-xpell-nav">Visual Xpell</a>
-        <a href="https://github.com/xpell-ai" target="_blank" rel="noreferrer" data-analytics="download" data-item="github">GitHub</a>
+        <a href="../releases/">Releases</a>
       </nav>
-        <label class="site-theme" hidden>
-          <span>Theme</span>
-          <select data-theme-select>
-            <option value="system">System</option>
-            <option value="light">Light</option>
-            <option value="dark">Dark</option>
-          </select>
-        </label>
     </header>
 
     <aside class="legacy-release-notice" aria-label="Historical release">Historical Alpha announcement. <a href="../releases/">Browse current and past SDK releases.</a></aside>

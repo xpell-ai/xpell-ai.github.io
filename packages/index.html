@@ -18,23 +18,28 @@
 </head>
 <body>
 <div class="launch-shell developer-guide">
-  <header class="site-nav">
-    <a class="site-brand" href="../"><span class="site-brand-mark"><img src="https://avatars.githubusercontent.com/u/245213194?s=200&amp;v=4" alt=""></span><span class="site-brand-copy"><strong>Xpell</strong><span>Developer docs</span></span></a>
-    <nav class="site-nav-links" aria-label="Primary navigation">
-      <a href="../getting-started/">Getting Started</a>
-      <a href="../packages/">Packages</a>
-      <a href="../build/">Composition</a>
-      <a href="../releases/">Releases</a>
-        <label class="site-theme" hidden>
-          <span>Theme</span>
-          <select data-theme-select>
-            <option value="system">System</option>
-            <option value="light">Light</option>
-            <option value="dark">Dark</option>
-          </select>
-        </label>
-    </nav>
-  </header>
+  <header class="global-header">
+      <a href="../" class="global-brand" aria-label="Xpell home">
+        <img src="https://avatars.githubusercontent.com/u/245213194?s=200&amp;v=4" width="40" height="40" alt="">
+        <span><strong>Xpell</strong><small>The open runtime</small></span>
+      </a>
+      <label class="site-theme" hidden>
+        <span>Theme</span>
+        <select data-theme-select>
+          <option value="system">System</option>
+          <option value="light">Light</option>
+          <option value="dark">Dark</option>
+        </select>
+      </label>
+      <nav class="global-primary-nav" aria-label="Primary navigation">
+        <a href="../getting-started/">Getting Started</a>
+        <a href="../packages/" aria-current="page">Packages</a>
+        <a href="../agents/" class="global-nav-agent">AI Coding Agents</a>
+        <a href="../architecture/">Architecture</a>
+        <a href="../examples/">Examples</a>
+        <a href="../releases/">Releases</a>
+      </nav>
+    </header>
   <main id="main">
     <section class="hero getting-started-hero"><div class="hero-wrap">
       <p class="runtime-kicker">Xpell SDK · 2.2.0</p>
